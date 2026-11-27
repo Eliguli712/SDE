@@ -1,8 +1,9 @@
 HAL edition: every edit relative to the full edition (combined/main.tex).
-Nothing was removed. Main text, proofs, equations, Lean code and logs keep the sizes of the 8-page edition;
+Nothing was removed except the description of the former private package page and its zip names, now replaced by
+the public GitHub repository. Main text, proofs, equations, Lean code and logs keep the sizes of the 8-page edition;
 only the annotations listed under SMALLER were set in smaller type.
 
-CONTENT (additions and two corrections, so that every conclusion is verifiable):
+CONTENT (additions, two corrections and links to the public repository, so that every conclusion is verifiable):
   C1. abstract: verification record now also lists Appendix F
   C2. Section 7: points to the claim-by-claim check (Appendix F)
   C3. Section 7(4) corrected: bisection values range 1.6768-1.6775 (results.json), not 1.6768 for every q
@@ -13,6 +14,14 @@ CONTENT (additions and two corrections, so that every conclusion is verifiable):
   C8. reproduce commands: claim-by-claim check added
   C9. reproduce commands: test suite run inside tests/ (it imports ../numerics.py, so the old command from the top folder stopped at the integration test)
   C10. new Appendix F: claim-by-claim verification (script output)
+  C11. links: all online links now point to the public GitHub repository github.com/Eliguli712/SDE (folder qfi-concurrent-noise/) instead of a private claude.ai page
+  C12. Section 10: repository line and how to get the files (replaces the description of the private page)
+  C13. availability table: Lean project row links to the lean/ folder
+  C14. availability table: LaTeX source row is the repository's paper/ folder
+  C15. availability table: replication row is the repository folder (it has no build script)
+  C16. checksum note: the repository copies of the two embedded files have the same checksums
+  C17. reproduce commands: from the repository; this document is built from paper/
+  C18. reproduce commands: this document built in paper/ (the repository has no build_combined.py)
 
 SMALLER (annotations only):
   S1. figure and table captions: footnotesize (7pt) instead of small (8pt)

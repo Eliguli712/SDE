@@ -195,9 +195,15 @@
 \newcommand{\sizeBasic}{11,925}
 \newcommand{\sizeLeanZip}{19,257}
 % ---- inlined from generated/links.tex
-\newcommand{\siteurl}{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}
-\newcommand{\siteurlprint}{\url{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}}
-\newcommand{\sitelink}[2]{\href{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D\##1}{#2}}
+\newcommand{\siteurl}{https://github.com/Eliguli712/SDE}
+\newcommand{\siteurlprint}{\url{https://github.com/Eliguli712/SDE}}
+\newcommand{\sitelean}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/QFINoise/Basic.lean}
+\newcommand{\siteleandir}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/lean}
+\newcommand{\sitepaper}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/paper}
+\newcommand{\sitefiles}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise}
+\newcommand{\sitelog}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/lean_output.txt}
+\newcommand{\sitereproduce}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise\#reproduce}
+\newcommand{\sitelink}[2]{\expandafter\href\expandafter{\csname site#1\endcsname}{#2}}
 
 % ---------------------------------------------------------------- theorems and macros
 \newtheorem{theorem}{Theorem}
@@ -598,13 +604,9 @@ QFI itself (this note).
 
 \section{Code and data availability}\label{sec:availability}
 
-{\raggedright\noindent Package page: \siteurlprint\par}
-
-\medskip
-\noindent The page shows the Lean source and the compiler output, and offers each package below for
-download. Each link opens the matching section of the page. A zip is assembled in the browser from
-the files listed under it on the page, and every file is checked against its SHA-256 before the zip
-is offered. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
+\noindent Every file below is in the public repository \siteurlprint, folder
+\texttt{qfi-concurrent-noise/}. Each \emph{online} link opens the file or folder there, and GitHub's
+\emph{Download ZIP} button gives the whole repository. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
 a viewer that supports PDF file attachments (Acrobat, Okular, Skim, Firefox). The same files are
 deposited with this HAL record as annex files.
 
@@ -620,11 +622,11 @@ File & Contents & Where \\
   \sitelink{lean}{online}; attached: \attach{Basic.lean}{QFINoise/Basic.lean} \\
 \texttt{qfinoise\_lean.zip} & Lean project: lakefile, toolchain, source, \texttt{check.sh},
   compiler logs, mutants &
-  \sitelink{files}{download}; attached: \textattachfile[color=0.10 0.37 0.71,description={Lean project (zip)},ucfilespec={\detokenize{qfinoise_lean.zip}},mimetype={application/zip}]{attachments/qfinoise_lean.zip.bin}{\texttt{\detokenize{qfinoise_lean.zip}}} \\
-\texttt{qfi\_concurrent\_noise\_\allowbreak latex.zip} & LaTeX source of this document; compiles on
-  its own with \texttt{latexmk -xelatex} & \sitelink{files}{download} \\
-\texttt{qfi\_concurrent\_noise\_\allowbreak replication.zip} & everything: numerics, figures,
-  tests, Lean project, LaTeX source, this PDF, and the build script & \sitelink{files}{download} \\
+  \sitelink{leandir}{online} (\texttt{lean/}); attached: \textattachfile[color=0.10 0.37 0.71,description={Lean project (zip)},ucfilespec={\detokenize{qfinoise_lean.zip}},mimetype={application/zip}]{attachments/qfinoise_lean.zip.bin}{\texttt{\detokenize{qfinoise_lean.zip}}} \\
+\texttt{paper/} & LaTeX source of this document and this PDF; compiles on
+  its own with \texttt{latexmk -xelatex} & \sitelink{paper}{online} \\
+\texttt{qfi-concurrent-noise/} & everything: numerics, figures,
+  tests, claim checks, Lean project, LaTeX source and this PDF & \sitelink{files}{online} \\
 \texttt{lean\_output.txt} & final Lean compiler output & \sitelink{log}{online} \\
 \texttt{numerics.py} & numerical checks of \cref{sec:numerics} & attached:
   \attach{numerics.py}{numerical checks (Python)} \\
@@ -639,8 +641,8 @@ File & Contents & Where \\
 
 \medskip
 \begin{minipage}{\textwidth}
-\noindent SHA-256 checksums of the two files embedded here; the page lists the checksum of every
-file in every package.\\[3pt]
+\noindent SHA-256 checksums of the two files embedded here; their copies in the repository
+(\texttt{lean/QFINoise/Basic.lean}, \texttt{paper/attachments/qfinoise\_lean.zip.bin}) have the same checksums.\\[3pt]
 \begin{tabular}{@{}l l@{}}
 \texttt{Basic.lean} & \sha{\shaBasic}\\
 \texttt{qfinoise\_lean.zip} (attached) & \sha{\shaLeanZip}
@@ -1286,7 +1288,7 @@ python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
 \end{multicols}}
 \begin{multicols}{2}\footnotesize
 
-\noindent\textbf{Reproducing everything} from the replication package (\cref{sec:availability};
+\noindent\textbf{Reproducing everything} from the repository (\cref{sec:availability};
 also \sitelink{reproduce}{online}):
 \begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
 # numerics and figures (seconds; Python 3, NumPy, SciPy, Matplotlib)
@@ -1304,10 +1306,8 @@ lake exe cache get        # prebuilt Mathlib; skip this to build Mathlib from so
 lake build                # success = no errors and no 'declaration uses sorry' warning
 MATHLIB=/path/to/mathlib4 ./check.sh     # or: against an existing Mathlib checkout
 
-# this document (regenerates code map, logs, attachments, checksums; then XeLaTeX)
-python3 build_combined.py
-# or, from the LaTeX source zip alone:
-latexmk -xelatex main.tex
+# this document (XeLaTeX)
+(cd paper && latexmk -xelatex qfi_concurrent_noise_hal.tex)
 \end{Verbatim}
 
 \section{Claim-by-claim verification}\label{app:claims}

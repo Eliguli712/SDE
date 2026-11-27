@@ -3,7 +3,7 @@
 `qfi_concurrent_noise_hal.tex` is one self-contained file: the full edition's `main.tex` with every generated input and
 log inlined, layout changes, smaller type for annotations only, and the content additions listed in
 `changes.txt` (completed proof of Proposition 1, a corrected sentence in Section 7(4), a corrected
-test command, Appendix F).
+test command, Appendix F, links to the public repository https://github.com/Eliguli712/SDE).
 
 Build (TeX Live 2023 or later; XeLaTeX is required for the Unicode in the Lean listing):
 

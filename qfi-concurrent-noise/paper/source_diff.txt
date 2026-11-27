@@ -68,7 +68,7 @@
  \newcommand{\stlines}{302}
  \newcommand{\stndef}{6}
  \newcommand{\stnlem}{24}
-@@ -159,10 +189,12 @@
+@@ -159,13 +189,21 @@
  \newcommand{\stpass}{36}
  \newcommand{\sttotal}{36}
  \newcommand{\stedges}{37}
@@ -77,11 +77,23 @@
  \newcommand{\shaLeanZip}{77f4c9689a856854c07a9477cbb3bc8f213f056a432531c537d63af97aa7d7e3}
  \newcommand{\sizeBasic}{11,925}
  \newcommand{\sizeLeanZip}{19,257}
+-\newcommand{\siteurl}{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}
+-\newcommand{\siteurlprint}{\url{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}}
+-\newcommand{\sitelink}[2]{\href{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D\##1}{#2}}
 +% ---- inlined from generated/links.tex
- \newcommand{\siteurl}{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}
- \newcommand{\siteurlprint}{\url{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D}}
- \newcommand{\sitelink}[2]{\href{https://claude.ai/artifact/NdnJCrsuK6BWiwAPg7xC6D\##1}{#2}}
-@@ -215,8 +247,9 @@
++\newcommand{\siteurl}{https://github.com/Eliguli712/SDE}
++\newcommand{\siteurlprint}{\url{https://github.com/Eliguli712/SDE}}
++\newcommand{\sitelean}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/QFINoise/Basic.lean}
++\newcommand{\siteleandir}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/lean}
++\newcommand{\sitepaper}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/paper}
++\newcommand{\sitefiles}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise}
++\newcommand{\sitelog}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/lean_output.txt}
++\newcommand{\sitereproduce}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise\#reproduce}
++\newcommand{\sitelink}[2]{\expandafter\href\expandafter{\csname site#1\endcsname}{#2}}
+ 
+ % ---------------------------------------------------------------- theorems and macros
+ \newtheorem{theorem}{Theorem}
+@@ -215,8 +253,9 @@
  The analytic core is machine-checked in Lean~4/Mathlib, and every claim is checked against a
  direct numerical solution of the master equation. The Lean project, the numerical code and this
  document's LaTeX source are linked in \cref{sec:availability}; the complete verification record
@@ -92,7 +104,7 @@
  
  \section{Motivation}
  
-@@ -249,8 +282,10 @@
+@@ -249,8 +288,10 @@
  \paragraph{Model.} Take levels $\{\ket g,\ket a,\ket b\}$, write
  $\ket\pm=(\ket a\pm\ket b)/\sqrt2$, and let
  \begin{equation}
@@ -104,7 +116,7 @@
  \label{eq:model}
  \end{equation}
  with dynamics $\dot\rho=-i[H,\rho]+\D[L]\rho$ and
-@@ -269,9 +304,11 @@
+@@ -269,9 +310,11 @@
  \begin{lemma}\label{lem:solution}
  For $\Gamma>0$, with $w=1-e^{-\Gamma t}$,
  \begin{equation}
@@ -117,7 +129,7 @@
  \label{eq:solution}
  \end{equation}
  \end{lemma}
-@@ -306,8 +343,10 @@
+@@ -306,8 +349,10 @@
  \begin{theorem}\label{thm:main}
  For every $\theta\in\mathbb R$, $t>0$ and $\Gamma>0$,
  \begin{equation}
@@ -129,7 +141,7 @@
  \label{eq:main}
  \end{equation}
  \end{theorem}
-@@ -330,8 +369,10 @@
+@@ -330,8 +375,10 @@
  $\phi(s)=1-\cos\theta s$, so that $\phi''=\theta^2\cos\theta s$ and $\phi(0)=\phi'(0)=0$. Two
  integrations by parts, using $f(t)=0$ and $f'(t)=-e^{-\Gamma t}$, give
  \begin{equation}
@@ -142,7 +154,7 @@
  \label{eq:ibp}
  \end{equation}
  Both terms are non-negative. The second is strictly positive: its integrand is continuous and
-@@ -357,7 +398,9 @@
+@@ -357,7 +404,9 @@
  \begin{remark}[closed form of $K$]\label{rem:K}
  With $z=\Gamma-i\theta$, $K=(zt-1+e^{-zt})/z^2$. In real form,
  \[
@@ -153,7 +165,7 @@
  \]
  which is the function \texttt{R} formalised in \cref{sec:lean}.
  \end{remark}
-@@ -370,13 +413,30 @@
+@@ -370,13 +419,30 @@
  the extreme eigenvalues of $G$. For \eqref{eq:model} the right-hand side is $t^2$, and
  $\FQ(\Gamma)\to t^2$ as $\Gamma\to\infty$.
  \end{proposition}
@@ -186,7 +198,7 @@
  from \eqref{eq:solution}: $w\to1$ and $v\to e^{-i\theta t}$.
  \end{proof}
  
-@@ -392,8 +452,10 @@
+@@ -392,8 +458,10 @@
  $\FQ(0)=qt^2$ and $\FQ(\infty)=t^2$, so the QFI still increases strictly for all sufficiently large
  $\Gamma$. Expanding \eqref{eq:closedform} to first order in $\Gamma$ gives
  \begin{equation}
@@ -199,7 +211,7 @@
  \label{eq:slope}
  \end{equation}
  Numerically, $h$ has a single zero on $(0,40]$, at $\varphi^*=1.676749$. It is positive below
-@@ -408,6 +470,8 @@
+@@ -408,6 +476,8 @@
  All checks use $t=1$; $\FQ/t^2$ depends only on $(\Gamma t,\theta t)$. The script that performs them
  is \attach{numerics.py}{numerical checks (Python)} (attached to this PDF, and in the
  replication package of \cref{sec:availability}); its output is reproduced in \cref{app:repro}.
@@ -208,7 +220,7 @@
  
  \begin{enumerate}
  \item \textbf{Full master equation.} We exponentiated the $9\times9$ Liouvillian and obtained the
-@@ -425,12 +489,13 @@
+@@ -425,12 +495,13 @@
    right-hand side of \eqref{eq:ibp} for $\Gamma t\in\{10^{-3},\dots,30\}$ and $\theta t\in[0,80]$.
    They agree to $1.2\times10^{-10}$, and $\min(1+\theta^2)\Re K=2.0\times10^{-3}>0$.
  \item \textbf{Non-monotonicity.} The slope~\eqref{eq:slope} matches finite differences of the exact
@@ -225,7 +237,7 @@
  \centering\small
  \begin{tabular}{@{}c cccc@{}}
  \toprule
-@@ -445,33 +510,37 @@
+@@ -445,33 +516,37 @@
  $\Gamma^2(\Re K)^2/(1-e^{-\Gamma t})$, with $q=0$. The closed form~\eqref{eq:closedform}
  reproduces the first number in every cell to all digits shown. For all of these, $\FQ(0)=0$.}
  \label{tab:values}
@@ -272,7 +284,7 @@
  
  \section{Lean formalisation}\label{sec:lean}
  
-@@ -483,13 +552,15 @@
+@@ -483,13 +558,15 @@
  $\int_0^t(t-s)e^{-\Gamma s}\cos\theta s\,ds$. The integration-by-parts identity \eqref{eq:ibp}
  becomes two monotonicity arguments:
  \[
@@ -291,7 +303,7 @@
  lemma hasDerivAt_R  : HasDerivAt (R a b) (R1 a b t) t          -- R' = R1
  lemma hasDerivAt_R1 : HasDerivAt (R1 a b) (exp (-(a*t)) * cos (b*t)) t
  lemma R_zero : R a b 0 = 0          lemma R1_zero : R1 a b 0 = 0
-@@ -525,19 +596,20 @@
+@@ -525,19 +602,16 @@
  noise rescuing a bad fixed measurement (classical Fisher information only); and noise raising the
  QFI itself (this note).
  
@@ -299,33 +311,41 @@
  \section{Code and data availability}\label{sec:availability}
  
 -\noindent Package page: \siteurlprint
-+{\raggedright\noindent Package page: \siteurlprint\par}
- 
- \medskip
- \noindent The page shows the Lean source and the compiler output, and offers each package below for
- download. Each link opens the matching section of the page. A zip is assembled in the browser from
- the files listed under it on the page, and every file is checked against its SHA-256 before the zip
- is offered. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
--a viewer that supports PDF file attachments (Acrobat, Okular, Skim, Firefox).
++\noindent Every file below is in the public repository \siteurlprint, folder
++\texttt{qfi-concurrent-noise/}. Each \emph{online} link opens the file or folder there, and GitHub's
++\emph{Download ZIP} button gives the whole repository. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
 +a viewer that supports PDF file attachments (Acrobat, Okular, Skim, Firefox). The same files are
 +deposited with this HAL record as annex files.
  
+-\medskip
+-\noindent The page shows the Lean source and the compiler output, and offers each package below for
+-download. Each link opens the matching section of the page. A zip is assembled in the browser from
+-the files listed under it on the page, and every file is checked against its SHA-256 before the zip
+-is offered. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
+-a viewer that supports PDF file attachments (Acrobat, Okular, Skim, Firefox).
+-
 -\begin{center}\small
 +\begin{table*}[t]
 +\centering\footnotesize
  % plain tabular (not tabularx): tabularx typesets its body several times, which breaks
  % attachfile2's one-time embedding of each file under XeLaTeX
  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.39\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
-@@ -548,7 +620,7 @@
+@@ -548,28 +622,35 @@
    \sitelink{lean}{online}; attached: \attach{Basic.lean}{QFINoise/Basic.lean} \\
  \texttt{qfinoise\_lean.zip} & Lean project: lakefile, toolchain, source, \texttt{check.sh},
    compiler logs, mutants &
 -  \sitelink{files}{download}; attached: \attach{qfinoise_lean.zip}{Lean project (zip)} \\
-+  \sitelink{files}{download}; attached: \textattachfile[color=0.10 0.37 0.71,description={Lean project (zip)},ucfilespec={\detokenize{qfinoise_lean.zip}},mimetype={application/zip}]{attachments/qfinoise_lean.zip.bin}{\texttt{\detokenize{qfinoise_lean.zip}}} \\
- \texttt{qfi\_concurrent\_noise\_\allowbreak latex.zip} & LaTeX source of this document; compiles on
-   its own with \texttt{latexmk -xelatex} & \sitelink{files}{download} \\
- \texttt{qfi\_concurrent\_noise\_\allowbreak replication.zip} & everything: numerics, figures,
-@@ -558,18 +630,25 @@
+-\texttt{qfi\_concurrent\_noise\_\allowbreak latex.zip} & LaTeX source of this document; compiles on
+-  its own with \texttt{latexmk -xelatex} & \sitelink{files}{download} \\
+-\texttt{qfi\_concurrent\_noise\_\allowbreak replication.zip} & everything: numerics, figures,
+-  tests, Lean project, LaTeX source, this PDF, and the build script & \sitelink{files}{download} \\
++  \sitelink{leandir}{online} (\texttt{lean/}); attached: \textattachfile[color=0.10 0.37 0.71,description={Lean project (zip)},ucfilespec={\detokenize{qfinoise_lean.zip}},mimetype={application/zip}]{attachments/qfinoise_lean.zip.bin}{\texttt{\detokenize{qfinoise_lean.zip}}} \\
++\texttt{paper/} & LaTeX source of this document and this PDF; compiles on
++  its own with \texttt{latexmk -xelatex} & \sitelink{paper}{online} \\
++\texttt{qfi-concurrent-noise/} & everything: numerics, figures,
++  tests, claim checks, Lean project, LaTeX source and this PDF & \sitelink{files}{online} \\
+ \texttt{lean\_output.txt} & final Lean compiler output & \sitelink{log}{online} \\
+ \texttt{numerics.py} & numerical checks of \cref{sec:numerics} & attached:
    \attach{numerics.py}{numerical checks (Python)} \\
  \texttt{test\_lean\_lemmas.py} & lemma-level test suite (\cref{app:tests}) & attached:
    \attach{test_lean_lemmas.py}{lemma-level test suite (Python)} \\
@@ -337,10 +357,12 @@
  \end{tabular}
 -\end{center}
  
+-\noindent SHA-256 checksums of the two files embedded here; the page lists the checksum of every
+-file in every package.\\[3pt]
 +\medskip
 +\begin{minipage}{\textwidth}
- \noindent SHA-256 checksums of the two files embedded here; the page lists the checksum of every
- file in every package.\\[3pt]
++\noindent SHA-256 checksums of the two files embedded here; their copies in the repository
++(\texttt{lean/QFINoise/Basic.lean}, \texttt{paper/attachments/qfinoise\_lean.zip.bin}) have the same checksums.\\[3pt]
  \begin{tabular}{@{}l l@{}}
  \texttt{Basic.lean} & \sha{\shaBasic}\\
  \texttt{qfinoise\_lean.zip} (attached) & \sha{\shaLeanZip}
@@ -353,7 +375,7 @@
  \bibitem{BraunsteinCaves1994} S.~L. Braunstein and C.~M. Caves, Statistical distance and the
  geometry of quantum states, \emph{Phys. Rev. Lett.} \textbf{72}, 3439 (1994).
  \bibitem{Petz1996} D.~Petz, Monotone metrics on matrix spaces, \emph{Linear Algebra Appl.}
-@@ -585,9 +664,10 @@
+@@ -585,9 +666,10 @@
  \end{thebibliography}
  
  % =====================================================================================
@@ -365,7 +387,7 @@
  
  \section{Lean formalisation: code map}\label{app:leanmap}
  
-@@ -629,28 +709,28 @@
+@@ -629,28 +711,28 @@
  \chip{cFish}{fFish}{orange} assemble \cref{thm:main}. The three results that correspond to numbered
  statements in the paper have thick borders.
  
@@ -403,7 +425,7 @@
  
  \subsection*{Declaration map}
  
-@@ -658,12 +738,13 @@
+@@ -658,12 +740,13 @@
  ``numeric'' = derivatives, values or inequalities checked in floating point; ``via dependents'' =
  no direct test, but every lemma that uses it is tested (\cref{app:tests}).
  
@@ -420,7 +442,7 @@
  \texttt{R} & 39--42 & def & $\Re K$ in closed form (\cref{rem:K}) & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
  \texttt{R1} & 45--46 & def & $\partial_t \Re K$ & \textcolor{muted}{via dependents} \tabularnewline
  \texttt{u} & 49--49 & def & $1-\cos\theta t$ & \textcolor{muted}{via dependents} \tabularnewline
-@@ -695,14 +776,18 @@
+@@ -695,14 +778,18 @@
  \texttt{final\_bound\_pos} & 269--276 & Fisher & bound in \eqref{eq:main} is $>0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
  \textbf{\texttt{cfi\_strictly\_positive}} & 282--295 & Fisher & \textbf{\Cref{thm:main}} chain (explicit measurement) & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
  \bottomrule
@@ -441,7 +463,7 @@
  \PY{c}{/\PYZhy{}}
  \PY{c+cm}{  Analytic core of: \PYZdq{}Concurrent noise strictly increases the quantum Fisher}
  \PY{c+cm}{  information of a fixed sensing protocol\PYZdq{}.}
-@@ -1006,11 +1091,14 @@
+@@ -1006,11 +1093,14 @@
  \PY{n+nb+bp}{\PYZsh{}}\PY{n}{print}\PY{+w}{ }\PY{n}{axioms}\PY{+w}{ }\PY{n}{QFINoise}\PY{n+nb+bp}{.}\PY{n}{fisher\PYZus{}two\PYZus{}outcome}
  \PY{n+nb+bp}{\PYZsh{}}\PY{n}{print}\PY{+w}{ }\PY{n}{axioms}\PY{+w}{ }\PY{n}{QFINoise}\PY{n+nb+bp}{.}\PY{n}{cfi\PYZus{}strictly\PYZus{}positive}
  \end{Verbatim}
@@ -457,7 +479,7 @@
  $ lean --version
  Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
  Mathlib: v4.35.0 @ 56a0058
-@@ -1026,7 +1114,9 @@
+@@ -1026,7 +1116,9 @@
  \medskip
  \noindent\textbf{First compilation, and the fixes.} Line numbers refer to the file as it was before
  the fixes.
@@ -468,7 +490,7 @@
  First compilation of QFINoise/Basic.lean (Lean 4.35.0, Mathlib v4.35.0 @ 56a00585), before fixes.
  Command: cd mathlib4 && lake env lean QFINoise/Basic.lean        exit code: 1
  
-@@ -1052,6 +1142,7 @@
+@@ -1052,6 +1144,7 @@
  Third compilation: exit code 0, no errors, no warnings (see lean_output.txt).
  No mathematical statement was changed by any fix; all fixes are imports, names, or tactic plumbing.
  \end{Verbatim}
@@ -476,7 +498,7 @@
  
  \noindent\textbf{Mutation tests.} Each mutant is a copy of the file with one deliberate mistake. Lean
  must reject every one; if it accepted one, the checker would not be seeing that statement.
-@@ -1063,11 +1154,14 @@
+@@ -1063,11 +1156,14 @@
  \item \texttt{M3\_R\_pos\_a\_nonneg}: \texttt{R\_pos} with $a\ge0$ instead of $a>0$, false at
  $a=0$, $bt=2\pi$.
  \end{itemize}
@@ -492,7 +514,7 @@
  
  \section{Lemma-level test suite}\label{app:tests}
  
-@@ -1085,7 +1179,8 @@
+@@ -1085,7 +1181,8 @@
  double precision cannot do better than $\varepsilon\,b^2e^{-at}/a^2$. The raw relative error is
  also printed.
  
@@ -502,7 +524,7 @@
  QFINoise test suite  |  mirrors lean/QFINoise/Basic.lean
  python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
  
-@@ -1146,7 +1241,10 @@
+@@ -1146,7 +1243,10 @@
  
  \noindent\textbf{Output of \texttt{numerics.py}} (\texttt{results.json}), the source of the numbers in
  \cref{sec:numerics}:
@@ -514,14 +536,15 @@
  {
    "grid": {
      "Gamma_t": [
-@@ -1185,15 +1283,20 @@
+@@ -1185,15 +1285,20 @@
    "FQ_Gamma_t_1e3_theta_t_2": 0.9979980159959037
  }
  \end{Verbatim}
 +\end{multicols}}
 +\begin{multicols}{2}\footnotesize
  
- \noindent\textbf{Reproducing everything} from the replication package (\cref{sec:availability};
+-\noindent\textbf{Reproducing everything} from the replication package (\cref{sec:availability};
++\noindent\textbf{Reproducing everything} from the repository (\cref{sec:availability};
  also \sitelink{reproduce}{online}):
 -\begin{Verbatim}[fontsize=\footnotesize,frame=lines,framesep=2mm]
 +\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
@@ -537,10 +560,18 @@
  
  # Lean (minutes with the Mathlib cache; about 45 min from source on 2 cores)
  cd lean
-@@ -1207,5 +1310,49 @@
- latexmk -xelatex main.tex
- \end{Verbatim}
+@@ -1201,11 +1306,53 @@
+ lake build                # success = no errors and no 'declaration uses sorry' warning
+ MATHLIB=/path/to/mathlib4 ./check.sh     # or: against an existing Mathlib checkout
  
+-# this document (regenerates code map, logs, attachments, checksums; then XeLaTeX)
+-python3 build_combined.py
+-# or, from the LaTeX source zip alone:
+-latexmk -xelatex main.tex
++# this document (XeLaTeX)
++(cd paper && latexmk -xelatex qfi_concurrent_noise_hal.tex)
++\end{Verbatim}
++
 +\section{Claim-by-claim verification}\label{app:claims}
 +
 +\noindent Produced by \attach{verify_claims.py}{claim-by-claim verification (Python)}, which needs only
@@ -582,8 +613,8 @@
 +PASS [Sec 7    ] results.json values quoted in Section 7              1.2e-10, 1.2e-10, 7.6e-06
 +
 +28/28 claims verified
-+\end{Verbatim}
-+
+ \end{Verbatim}
+ 
 +\end{multicols}
  \end{appendices}
  \end{document}

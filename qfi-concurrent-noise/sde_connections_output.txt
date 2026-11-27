@@ -1,0 +1,20 @@
+PASS [S1 ] jump SSE average = master-equation rho (theta=2, Gamma=1)                max |diff| 4.0e-03 < 1.4e-02
+PASS [S1 ]   at most one jump; no-jump fraction = e^(-Gamma t) (Gamma=1)            max jumps 1, 3.64e-01 vs 3.68e-01
+PASS [S1 ] jump SSE average = master-equation rho (theta=5, Gamma=10)               max |diff| 1.3e-03 < 2.8e-02
+PASS [S1 ]   at most one jump; no-jump fraction = e^(-Gamma t) (Gamma=10)           max jumps 1, 2.50e-05 vs 4.54e-05
+PASS [S2 ] QSD (Ito SDE) average = master-equation rho (theta=2, Gamma=1)           max |diff| 3.7e-03 < 1.8e-02
+PASS [S2 ] QSD (Ito SDE) average = master-equation rho (theta=5, Gamma=10)          max |diff| 1.9e-03 < 2.8e-02
+PASS [S3 ] average over one Exp(Gamma) jump time = Lemma 1 = master equation        max |diff| 2.2e-16 over 9 (theta, Gamma)
+PASS [S4 ] F_rec closed form = quadrature of int Gamma e^{-Gamma s}(t-s)^2 ds       max rel. diff 3.5e-10 (Gamma t = 0.01 ... 1000)
+PASS [S4 ]   = QFI of system+environment dilation, step -> 0 (Gamma=1)              |F_dil - F_rec| 6.7e-04 (n=500) -> 1.7e-04 (n=2000); reduced rho err 1.3e-04
+PASS [S4 ]   = QFI of system+environment dilation, step -> 0 (Gamma=10)             |F_dil - F_rec| 1.3e-03 (n=500) -> 3.2e-04 (n=2000); reduced rho err 1.7e-04
+PASS [S4 ]   dilation QFI does not depend on theta                                  theta=0.5: 0.81968214, theta=5: 0.81968214
+PASS [S4 ] F_Q(Gamma) <= F_rec(Gamma) <= t^2 on 78 grid points                      min (F_rec - F_Q) 2.49e-07, max F_rec 0.998002
+PASS [S5 ] S(rho) 0 -> max -> 0 as Gamma: 0 -> inf, F_Q -> t^2 (theta=0.5)          S(0)=0e+00, max S=0.706 at Gamma t=0.63, S(1e4)=1.4e-08, F_Q(1e4)=0.9998
+PASS [S5 ] S(rho) 0 -> max -> 0 as Gamma: 0 -> inf, F_Q -> t^2 (theta=2)            S(0)=0e+00, max S=0.837 at Gamma t=0.79, S(1e4)=1.9e-07, F_Q(1e4)=0.9998
+PASS [S5 ] S(rho) 0 -> max -> 0 as Gamma: 0 -> inf, F_Q -> t^2 (theta=5)            S(0)=0e+00, max S=1.067 at Gamma t=1, S(1e4)=1.1e-06, F_Q(1e4)=0.9998
+PASS [S6 ] 2 D(rho_th || rho_th+d)/d^2 -> Kubo-Mori F_KM (9 points, d=1e-3)         max rel. diff 7.7e-07
+PASS [S6 ]   F_KM > F_Q (SLD) strictly                                              min F_KM/F_Q 1.0057
+PASS [S7 ] de Bruijn: dH/dv = J/2 for X = +-1 smoothed by Brownian motion           max rel. diff 9.7e-08 at v = 0.25, 1, 4
+
+18/18 checks passed

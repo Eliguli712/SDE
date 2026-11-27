@@ -26,7 +26,8 @@ solution of the master equation.
 | `tests/test_lean_lemmas.py` | 36 numerical tests of the Lean lemmas |
 | `verify_claims.py` | 28 claim-by-claim checks of the paper (Appendix F), 80-digit arithmetic where needed |
 | `hal_compile_check.py` | replays the LaTeX compilation of the HAL archive (CCSD converter) on a source zip |
-| `results.json`, `verify_output.txt`, `tests/test_output.txt`, `lean/*_output.txt` | outputs recorded for the paper |
+| `sde_connections.py` | 18 checks for the links to SDEs, inference and maximum entropy described in the [top-level README](../README.md) |
+| `results.json`, `verify_output.txt`, `sde_connections_output.txt`, `tests/test_output.txt`, `lean/*_output.txt` | recorded outputs |
 
 ## Reproduce
 
@@ -44,6 +45,9 @@ python3 numerics.py && python3 figures.py
 # claim-by-claim verification of every number in the paper (seconds)
 python3 verify_claims.py
 
+# SDE unravellings, Fisher information of the emission record, entropy, Kubo-Mori metric (about 20 s)
+python3 sde_connections.py
+
 # Lean (minutes with the Mathlib cache; about 45 min from source on 2 cores)
 cd lean
 lake exe cache get        # prebuilt Mathlib; skip this to build Mathlib from source
@@ -58,7 +62,7 @@ python3 -c "import shutil; shutil.make_archive('sources', 'zip', 'paper')"
 python3 hal_compile_check.py sources.zip /tmp/halcheck
 ```
 
-Recorded results: `verify_claims.py` 28/28 claims verified; `tests/test_lean_lemmas.py` 36/36 passed;
+Recorded results: `verify_claims.py` 28/28 claims verified; `sde_connections.py` 18/18 checks passed; `tests/test_lean_lemmas.py` 36/36 passed;
 `lake env lean QFINoise/Basic.lean` exit code 0, and `#print axioms` lists only `propext`,
 `Classical.choice` and `Quot.sound`; all three mutants rejected; HAL compile replay passes every check
 (`paper/hal_compile_check_output.txt`).
