@@ -1,0 +1,33 @@
+Claim-by-claim verification  |  seed-free, deterministic  |  numpy 2.5.3
+tag = where the claim appears in the paper
+
+PASS [Lem1,(3) ] master-equation QFI = closed form (3), 61x49 grid    max rel. dev. 1.2e-10
+PASS [Thm 1    ] F_Q(Gamma=0) = 0 for all 49 values of theta*t        max 0.0e+00
+PASS [Thm 1    ] bound <= |dv|^2/w <= I_explicit <= F_Q at all points 2989 points
+PASS [Thm 1    ] proven lower bound > 0 at all grid points            min 4.30e-12
+PASS [Sec 7(1) ] smallest grid F_Q (Gamma>0) = 7.6e-6 at (1e-3, 12)   7.599e-06 at Gt=0.001, tt=12
+PASS [Table 1  ] all 12 cells (master / bound) reproduced to 6 dp     12/12
+PASS [Table 1  ] closed form (3) gives the first number in every cell 12/12
+PASS [Lem3,(5) ] quadrature = Remark 1 closed form = RHS of (5)       max abs. dev. 1.2e-10
+PASS [Lem 3    ] min (1+theta^2) Re K = 2.0e-3 > 0                    2.0013e-03
+PASS [Prop 1   ] F_Q/t^2 <= 1 at every grid point (ceiling t^2)       max 0.998002
+PASS [Prop 1   ] F_Q/t^2 -> 1 as Gamma*t -> inf (theta*t = 2)         0.979816 0.997998 0.999800 0.999980 0.999998
+PASS [Prop 1   ] F_Q(1e3, theta*t=2) = 0.997998 (results.json)        0.997998
+PASS [Sec 6    ] F_Q(0) = q t^2 and F_Q(inf) = t^2                    q in {0.1,0.5,0.9}, theta*t in {0.5,2,5}
+PASS [Eq. (6)  ] dF/dGamma(0+) = (1-q) t^3 h(theta t), 80-digit arithm. 35 points, max rel. dev. 9.0e-29
+PASS [Eq. (6)  ] same slope from master-equation finite differences   max rel. dev. 1.7e-05
+PASS [Sec 6    ] h has exactly one zero on [1e-3, 40] (4e6 samples)   sign changes 1; |h| > 2 max|dh| away from root
+PASS [Sec 6    ] phi* = 1.676749 (bisection, 80 digits)               1.67674878895516
+PASS [Sec 6    ] h(0+) = 1/3                                          h(1e-8) = 0.33333333333333
+PASS [Sec 6    ] h > 0 on (0, phi*), h < 0 on (phi*, 40]              on the 4e6-point grid
+PASS [Sec 7(4) ] dip onset in [1.6768, 1.6775], above phi*, q=0.1..0.9 1.6775 1.6770 1.6769 1.6768 1.6768
+PASS [Sec 7(4) ] bisection values equal results.json dip_threshold_theta_t_by_q 5/5
+PASS [Sec 7(4) ] F_Q(q=1/2, 5, 1) = 0.36562 < 0.5 = F_Q(0)            closed 0.36562363, master 0.36562363
+PASS [Sec 8    ] Basic.lean contains no `sorry` (comments excluded)   sha256 10f7ac54d1772620...
+PASS [Sec 8    ] compiler exit 0, no error/warning lines              exit code: 0   elapsed: 208 s
+PASS [Sec 8    ] 3 main results use only propext, Classical.choice, Quot.sound 3 audits
+PASS [App C    ] all 3 mutants rejected by Lean (exit 1)              3/3
+PASS [App D    ] lemma-level test suite: 36/36 passed                 36/36
+PASS [Sec 7    ] results.json values quoted in Section 7              1.2e-10, 1.2e-10, 7.6e-06
+
+28/28 claims verified

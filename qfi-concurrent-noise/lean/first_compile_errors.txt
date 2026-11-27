@@ -1,0 +1,24 @@
+First compilation of QFINoise/Basic.lean (Lean 4.35.0, Mathlib v4.35.0 @ 56a00585), before fixes.
+Command: cd mathlib4 && lake env lean QFINoise/Basic.lean        exit code: 1
+
+line  message                                                       cause -> fix
+----  ------------------------------------------------------------  --------------------------------------------------------------
+ 86   error: unsolved goals (ring failed) in hasDerivAt_R           HasDerivAt.add now yields a Pi-sum (f + g) applied to t
+                                                                    -> simp only [Pi.add_apply] before field_simp; ring
+ 99   error: unsolved goals (ring failed) in hasDerivAt_R1          same, with a Pi-difference -> simp only [Pi.sub_apply]
+164   error: Unknown constant `Real.strictAntiOn_cos`               lives in Trigonometric.Basic, not imported
+                                                                    -> import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+170   error: Unknown identifier `monotone_of_deriv_nonneg`          moved to Mathlib.Analysis.Calculus.Deriv.MeanValue -> import it
+171   error: No goals to be solved                                  consequence of the line-170 error
+179   error: Unknown identifier `π`                                 Real.pi needs Trigonometric.Basic -> same import as line 164
+180   error: Unknown constant `Real.pi_pos`                         same
+184   error: Unknown identifier `strictMonoOn_of_deriv_pos`         Deriv.MeanValue import (as line 170)
+185   error: No goals to be solved                                  consequence
+201   error: Unknown identifier `strictMonoOn_of_deriv_pos`         Deriv.MeanValue import
+202   error: No goals to be solved                                  consequence
+209   error: Unknown identifier `left_mem_Ici`                      renamed -> self_mem_Ici
+239   warning: `push_neg` has been deprecated                       replaced by `not_lt.mp`
+
+Second compilation: exit code 0, 4 linter warnings (unused simp arguments) -> removed.
+Third compilation: exit code 0, no errors, no warnings (see lean_output.txt).
+No mathematical statement was changed by any fix; all fixes are imports, names, or tactic plumbing.

@@ -1,0 +1,37 @@
+{
+  "grid": {
+    "Gamma_t": [
+      0.001,
+      1000.0,
+      61
+    ],
+    "theta_t": [
+      0,
+      12,
+      49
+    ]
+  },
+  "max_rel_err_master_vs_closed": 1.2111277117928795e-10,
+  "min_FQ_over_grid_Gamma_pos": 7.598967542200637e-06,
+  "FQ_at_Gamma0_all_zero": true,
+  "chain_boxed_le_dv2w_le_FQ_and_boxed_pos": true,
+  "explicit_measurement_cfi_between_dv2w_and_FQ": true,
+  "max_abs_err_ReK_quadrature_closed_ibp": 1.1972517421909856e-10,
+  "min_ReK_times_(1+theta^2)": 0.002001254175738699,
+  "dip_threshold_theta_t_by_q": {
+    "0.1": 1.6774961184710264,
+    "0.3": 1.6769735114648938,
+    "0.5": 1.6768704117275774,
+    "0.7": 1.6768293241038918,
+    "0.9": 1.67682337295264
+  },
+  "dip_example": {
+    "q": 0.5,
+    "theta_t": 5.0,
+    "Gamma_t": 1.0,
+    "FQ_closed": 0.3656236348596197,
+    "FQ_master": 0.3656236348596196,
+    "FQ_Gamma0": 0.5
+  },
+  "FQ_Gamma_t_1e3_theta_t_2": 0.9979980159959037
+}

@@ -1,0 +1,54 @@
+QFINoise test suite  |  mirrors lean/QFINoise/Basic.lean
+python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
+
+== [exact] goals closed by field_simp / ring ==
+  PASS  [exact  ] hasDerivAt_R (goal)        LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] hasDerivAt_R1 (goal)       LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] hasDerivAt_expu (goal)     LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] hasDerivAt_Y (goal)        LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] hasDerivAt_E (goal)        LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] Y1_eq                      LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] R_pos (b = 0 identity)     LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] R_pos (b != 0 identity)    LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] fisher_two_outcome (key)   LHS-RHS = 0 exactly at 200 random rational points
+  PASS  [exact  ] R_zero/R1_zero/Y_zero/E_zero LHS-RHS = 0 exactly at 200 random rational points
+
+== [numeric] derivatives (complex step) ==
+  PASS  [numeric] hasDerivAt_lin             max rel. error 1.41e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_expneg          max rel. error 2.50e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_cosb            max rel. error 2.59e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_sinb            max rel. error 2.72e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_R               max rel. error 2.95e-15 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_R1              max rel. error 1.89e-15 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_expu            max rel. error 2.37e-15 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_Y               max rel. error 2.15e-14 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_E               max rel. error 3.21e-16 over 400 random (a,b,t) (raw rel. error 2.8e-11; cancellation-scaled)
+
+== [numeric] initial values ==
+  PASS  [numeric] R_zero                     max |value at t=0| = 0.0e+00
+  PASS  [numeric] R1_zero                    max |value at t=0| = 0.0e+00
+  PASS  [numeric] Y_zero                     max |value at t=0| = 0.0e+00
+  PASS  [numeric] E_zero                     max |value at t=0| = 0.0e+00
+
+== [numeric] R is Re K (Cauchy repeated-integration formula) ==
+  PASS  [numeric] R = int (t-s)e^{-as}cos(bs) max rel. error vs quadrature 6.0e-12 (300 samples, a in [0.01,30], |b|<=60)
+
+== [numeric] sign lemmas ==
+  PASS  [numeric] u_nonneg                   min u = 3.35e-06 over 2000 samples
+  PASS  [numeric] u_pos                      min u on 0 < |b|x < pi: 2.74e-06
+  PASS  [numeric] E_monotone                 E non-decreasing on 200 random sorted grids (a of both signs)
+  PASS  [numeric] E_pos                      min value 7.659e-07 over 3000 samples
+  PASS  [numeric] Y_pos                      min value 6.127e-05 over 3000 samples
+  PASS  [numeric] R_pos                      min value 4.902e-05 over 3000 samples
+  PASS  [numeric] R_pos (edge cases)         R(0.01,60,5)=2.98e-04; R(0.01,6.28,1)=5.05e-04; R(0.05,12.6,1)=6.25e-04; ...
+
+== [numeric] Fisher-information lemmas ==
+  PASS  [numeric] fisher_two_outcome         min (RHS-LHS)/scale = 1.6e-08 (5000 samples)
+  PASS  [numeric] modsq_ge_re_sq             min gap = 1.03e-08
+  PASS  [numeric] final_bound_pos            min bound 5.970e-09
+  PASS  [numeric] cfi_strictly_positive      min CFI 3.812e-06 (Re K from Lean R, Im K from closed form)
+
+== [integration] Lean bound vs full master-equation QFI ==
+  PASS  [integr.] Theorem 1 chain            min (F_Q - bound)/F_Q = 0.000 over 300 random (Gamma t, theta t); F_Q(0) = 0.0e+00
+
+36/36 passed in 0.5 s

@@ -1,0 +1,17 @@
+# Lean build output
+lean/.lake/
+# Python
+__pycache__/
+*.pyc
+# LaTeX build output (paper/qfi_concurrent_noise_hal.pdf is tracked)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.atfi
+paper/*.xdv
+paper/*.synctex.gz
+# archive made for the HAL compile check
+sources.zip

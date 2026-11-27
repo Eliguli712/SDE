@@ -1,0 +1,70 @@
+HAL edition: every edit relative to the full edition (combined/main.tex).
+Nothing was removed. Main text, proofs, equations, Lean code and logs keep the sizes of the 8-page edition;
+only the annotations listed under SMALLER were set in smaller type.
+
+CONTENT (additions and two corrections, so that every conclusion is verifiable):
+  C1. abstract: verification record now also lists Appendix F
+  C2. Section 7: points to the claim-by-claim check (Appendix F)
+  C3. Section 7(4) corrected: bisection values range 1.6768-1.6775 (results.json), not 1.6768 for every q
+  C4. Proposition 1: sketch completed into a full proof (original sentences kept, details added)
+  C5. Proposition 1 proof: Trotter/Stinespring construction, variance bound, lower semicontinuity
+  C6. Section 10: annex-file sentence for the HAL record
+  C7. availability table: two more attached scripts (verify_claims.py, figures.py)
+  C8. reproduce commands: claim-by-claim check added
+  C9. reproduce commands: test suite run inside tests/ (it imports ../numerics.py, so the old command from the top folder stopped at the integration test)
+  C10. new Appendix F: claim-by-claim verification (script output)
+
+SMALLER (annotations only):
+  S1. figure and table captions: footnotesize (7pt) instead of small (8pt)
+  S2. reference list: footnotesize instead of small
+  S3. file table of Section 10: footnotesize instead of small
+  S4. explanatory notes of the appendices: footnotesize (code listing and logs keep their size)
+  S5. Lean listing: comment-only lines take their own smaller height, blank lines are shorter, line numbers 4.4pt
+  S6. Lean listing: comments and docstrings in 4.4pt (code tokens stay 5.4pt)
+
+LAYOUT:
+  L1. first line selects XeLaTeX on HAL; header comment
+  L2. 9pt type (extarticle), one-column class with multicol body
+  L3. A4 paper, 8 mm side/top margins
+  L4. fonts loaded by file name (no system font lookup on HAL's compile server)
+  L5. packages: fvextra (line wrapping), multicol, compact ragged-right titles; tighter spacing
+  L6. two-column body starts after the abstract
+  L7. two-column body ends before \end{appendices}
+  L8. Table 1 page-wide float
+  L9. Table 1 page-wide float (end)
+  L10. fig:main: placed in the column where it is cited (non-floating, same caption)
+  L11. fig:map: placed in the column where it is cited (non-floating, same caption)
+  L12. Figure 3 page-wide, caption beside the plot
+  L13. Figure 3 (end)
+  L14. Section 8 Lean excerpt: scriptsize, long lines wrapped
+  L15. no float barrier before Section 10
+  L16. package-page line ragged right
+  L17. availability table page-wide float with its checksum lines
+  L18. availability float: checksum block inside
+  L19. availability float (end)
+  L20. appendices continue without a page break (two-column body re-opened inside the appendices)
+  L21. Figures 4 and 5 side by side in one page-wide float
+  L22. Figure 4 caption in its minipage
+  L23. Figure 5 caption in its minipage
+  L24. reproduce commands: tiny type, wrap if needed
+  L25. embedded Lean zip stored as .zip.bin (HAL unzips uploaded .zip files); shown and saved as qfinoise_lean.zip
+  L26. Eq. (1) on two lines
+  L27. Eq. (2) on two lines
+  L28. Eq. (4) on two lines
+  L29. Eq. (5) on three lines
+  L30. Remark 1 closed form on two lines
+  L31. Eq. (6) on three lines
+  L32. Y, Y', E' display on three lines
+  L33. Lean listing: code tokens 5.4pt with 6.1pt line pitch (as in the 8-page edition); set in three columns across the page; long lines wrapped with a continuation mark
+  L34. declaration map: scriptsize, page-wide float (longtable -> tabular; same rows)
+  L35. inline generated/pystyle.tex
+  L36. inline generated/stats.tex
+  L37. inline generated/checksums.tex
+  L38. inline generated/links.tex
+  L39. inline generated/table.tex
+  L40. inline generated/code.tex (three columns across the page)
+  L41. inline logs/lean_output.txt (5pt type as before, in the column; 1 long lines wrapped with a continuation mark)
+  L42. inline logs/first_compile_errors.txt (5pt type as before, page width, no wrapping)
+  L43. inline logs/mutation_output.txt (5pt type as before, page width, no wrapping)
+  L44. inline logs/test_output.txt (5pt type as before, in the column; 6 long lines wrapped with a continuation mark)
+  L45. results.json in three columns across the page

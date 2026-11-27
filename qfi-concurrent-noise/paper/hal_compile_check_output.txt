@@ -1,0 +1,18 @@
+unzip: done (inner .zip files extracted and deleted, as HAL does)
+PASS main file detection: ['qfi_concurrent_noise_hal.tex'] (1 .tex file(s) in upload)
+PASS engine selected by HAL's rules: xelatex
+PASS main file is at the top level of the upload (qfi_concurrent_noise_hal.tex)
+PASS first run: no missing input files 
+PASS first run produced output
+PASS first run: no compilation error pattern
+PASS first run: no TeX error lines at all (stricter than HAL)
+bibtex: run as HAL does (no .bbl); its errors are ignored by HAL because no .bib file exists
+PASS no undefined citations
+PASS no undefined references (stricter than HAL)
+PASS references settled after 2 runs (HAL allows up to 4)
+PASS final run: no TeX error lines
+PASS final run: no overfull/underfull boxes
+PASS PDF produced: qfi_concurrent_noise_hal.pdf
+PASS PDF not encrypted (HAL: no protected files)
+PASS all 44 fonts embedded
+pages: 6
