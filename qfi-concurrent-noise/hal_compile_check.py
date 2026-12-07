@@ -1,18 +1,22 @@
-"""Replay HAL's LaTeX compilation of a source zip, step by step, as implemented in the CCSD
-service github.com/ccsdforge/convert (tex.php, prefix.php; commit d955fc4, January 2026; TeX Live 2023).
+"""Local LaTeX source-package compatibility check for a HAL deposit.
+
+Uses a locally modelled CCSD converter recipe; it does not contact HAL, prove
+compatibility with its current server, or guarantee acceptance by moderation.
 
 Usage: python3 hal_compile_check.py <sources.zip> <empty working directory>
-Exit code 0 means HAL's checks would pass and a PDF is produced.
+Exit code 0 means the local checks passed and an independent PDF was produced.
 """
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
-src_zip, work = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
-work.mkdir(parents=True, exist_ok=True)
+src_zip, requested_work = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+requested_work.mkdir(parents=True, exist_ok=True)
+work = Path(tempfile.mkdtemp(prefix="run-", dir=requested_work))
 shutil.copy2(src_zip, work / src_zip.name)
 
 
@@ -29,6 +33,10 @@ while True:
         break
     for z in zips:
         with zipfile.ZipFile(z) as zf:
+            for item in zf.infolist():
+                target = (z.parent / item.filename).resolve()
+                if not target.is_relative_to(work):
+                    raise ValueError(f"Unsafe archive member: {item.filename}")
             zf.extractall(z.parent)
         z.unlink()
 print("unzip: done (inner .zip files extracted and deleted, as HAL does)")
@@ -77,8 +85,11 @@ cwd = work
 
 
 def run():
-    subprocess.run([engine, "-interaction=nonstopmode", stem], cwd=cwd, stdout=subprocess.DEVNULL,
-                   stderr=subprocess.DEVNULL)
+    result = subprocess.run([engine, "-interaction=nonstopmode", "-halt-on-error", stem],
+                            cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if result.returncode:
+        print((cwd / f"{stem}.log").read_text(errors="replace")[-4000:])
+        say(False, "XeLaTeX returned a nonzero exit status")
     return (cwd / f"{stem}.log").read_text(errors="replace")
 
 
@@ -97,7 +108,8 @@ say(err is None, "first run: no compilation error pattern" + (f" ({err.group(0)}
 say(not re.search(r"^! ", log, re.M), "first run: no TeX error lines at all (stricter than HAL)")
 # maybeRunBibtex(): bibtex runs when no .bbl exists; its output is ignored unless a <name>.bib exists
 if not (cwd / f"{stem}.bbl").exists():
-    subprocess.run(f"bibtex {stem} > bibtex.log 2>&1", shell=True, cwd=cwd)
+    with (cwd / "bibtex.log").open("w") as output:
+        subprocess.run(["bibtex", stem], stdout=output, stderr=subprocess.STDOUT, cwd=cwd)
     print("bibtex: run as HAL does (no .bbl); its errors are ignored by HAL because no .bib file exists")
 runs = 1
 log = run(); runs += 1                                  # second run (cross-references)

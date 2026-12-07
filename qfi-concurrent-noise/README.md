@@ -1,68 +1,79 @@
-# Concurrent noise can strictly increase the quantum Fisher information
+# Concurrent noise and quantum Fisher information
 
-Paper, LaTeX source and replication code for *Concurrent noise can strictly increase the quantum Fisher
+Paper and reproducible code for *Concurrent noise can strictly increase the quantum Fisher
 information of a fixed sensing protocol: an exactly solvable example* (Haocheng Han, 2026).
 
-**Paper:** [`paper/qfi_concurrent_noise_hal.pdf`](paper/qfi_concurrent_noise_hal.pdf) (6 pages, A4).
+The A4 author manuscript uses 11pt text, one column and 24mm margins. It includes the complete
+analytic argument, figures, Lean source and current verification records. The real-variable
+analytic core is formalised; the Lindblad model and measurement interpretation are not an
+end-to-end Lean formalisation.
 
-A θ-independent channel applied after the parameter is encoded can never increase the quantum Fisher
-information (QFI). The paper shows that this fails when the noise acts during the encoding and does not commute
-with its generator. For a three-level system with H = θG and one incoherent jump L = √Γ |+⟩⟨g|, the master
-equation is solved exactly, and for the same initial state, evolution time and optimal measurement
+- [Paper PDF](paper/qfi_concurrent_noise_hal.pdf)
+- [LaTeX source](paper/qfi_concurrent_noise_hal.tex)
+- [Local reproduction report](reproduction.json)
+- [HAL and arXiv submission preparation](SUBMISSION.md)
 
-    F_Q(Γ) ≥ Γ² (Re K)² / (1 − e^{−Γt}) > 0 = F_Q(0)    for every θ ∈ ℝ, t > 0, Γ > 0.
+## Reproduce locally
 
-The analytic core is machine-checked in Lean 4 / Mathlib, and every claim is checked against a direct numerical
-solution of the master equation.
+Tested with CPython 3.14.3, NumPy 2.4.4, SciPy 1.17.1 and Matplotlib 3.10.8 on macOS arm64.
+Python dependencies are pinned, including transitive packages, in `requirements.lock.txt`.
+Use Python 3.14 to reproduce that complete environment; other Python versions require compatible wheels.
 
-## Contents
-
-| Path | What it is |
-|---|---|
-| `paper/` | the paper: PDF, self-contained LaTeX source, figures, files embedded in the PDF, fonts; see `paper/README.md` |
-| `lean/` | Lean 4 / Mathlib proof of Lemma 2, Lemma 3 and the positivity chain of Theorem 1; three mutants Lean must reject; compiler logs; see `lean/README.md` |
-| `numerics.py` | master-equation QFI vs closed form, Table 1; writes `results.json` |
-| `figures.py` | Figures 1-3 (writes `figures/`) |
-| `tests/test_lean_lemmas.py` | 36 numerical tests of the Lean lemmas |
-| `verify_claims.py` | 28 claim-by-claim checks of the paper (Appendix F), 80-digit arithmetic where needed |
-| `hal_compile_check.py` | replays the LaTeX compilation of the HAL archive (CCSD converter) on a source zip |
-| `sde_connections.py` | 18 checks for the links to SDEs, inference and maximum entropy described in the [top-level README](../README.md) |
-| `results.json`, `verify_output.txt`, `sde_connections_output.txt`, `tests/test_output.txt`, `lean/*_output.txt` | recorded outputs |
-
-## Reproduce
-
-Python 3 with NumPy, SciPy and Matplotlib; Lean 4.35.0 with Mathlib v4.35.0 (commit `56a0058`);
-TeX Live 2023 or later with XeLaTeX for the paper.
-Run every command from this folder (`qfi-concurrent-noise/`).
+From this directory:
 
 ```sh
-# numerics and figures
-python3 numerics.py && python3 figures.py
-
-# lemma-level tests (seconds); run inside tests/: the suite imports ../numerics.py
-(cd tests && python3 test_lean_lemmas.py)
-
-# claim-by-claim verification of every number in the paper (seconds)
-python3 verify_claims.py
-
-# SDE unravellings, Fisher information of the emission record, entropy, Kubo-Mori metric (about 20 s)
-python3 sde_connections.py
-
-# Lean (minutes with the Mathlib cache; about 45 min from source on 2 cores)
-cd lean
-lake exe cache get        # prebuilt Mathlib; skip this to build Mathlib from source
-lake build                # success = no errors and no 'declaration uses sorry' warning
-cd ..
-
-# paper
-(cd paper && latexmk -xelatex qfi_concurrent_noise_hal.tex)
-
-# replay HAL's compilation of the paper sources
-python3 -c "import shutil; shutil.make_archive('sources', 'zip', 'paper')"
-python3 hal_compile_check.py sources.zip /tmp/halcheck
+python3 -m venv ../.venv
+../.venv/bin/python -m pip install -r requirements.lock.txt
+../.venv/bin/python scripts/reproduce.py
 ```
 
-Recorded results: `verify_claims.py` 28/28 claims verified; `sde_connections.py` 18/18 checks passed; `tests/test_lean_lemmas.py` 36/36 passed;
-`lake env lean QFINoise/Basic.lean` exit code 0, and `#print axioms` lists only `propext`,
-`Classical.choice` and `Quot.sound`; all three mutants rejected; HAL compile replay passes every check
-(`paper/hal_compile_check_output.txt`).
+Install [Elan](https://github.com/leanprover/elan#installation) first if needed. TeX Live with
+XeLaTeX, latexmk, and Poppler (`pdfinfo`, `pdffonts`, `pdftotext`) are required for document checks.
+The repository pins Lean 4.35.0 and Mathlib v4.35.0, commit
+`56a005855ea17e0b0958f73ec801ae140b0a1679`, with all transitive commits in
+`lean/lake-manifest.json`. Lake installs the pinned toolchain automatically.
+
+The reproduction script downloads only the four imported Mathlib modules and their dependency
+closure. With a complete existing cache, use `--skip-cache`. For code verification without a
+TeX installation, add `--skip-paper`. Every stage fails with a nonzero exit code on failure;
+`reproduction.json` records the environment, commands, return codes, durations and source hashes.
+
+## Run individual stages
+
+```sh
+../.venv/bin/python numerics.py
+../.venv/bin/python tests/test_lean_lemmas.py
+../.venv/bin/python sde_connections.py
+(cd lean && bash check.sh)
+../.venv/bin/python scripts/check_mutants.py
+../.venv/bin/python verify_claims.py
+../.venv/bin/python figures.py
+../.venv/bin/python scripts/prepare_paper.py
+(cd paper && latexmk -xelatex -halt-on-error qfi_concurrent_noise_hal.tex)
+../.venv/bin/python scripts/package.py
+../.venv/bin/python hal_compile_check.py dist/hal_sources.zip tmp/halcheck
+```
+
+The standalone source ZIP compiles after extraction, independently of this checkout. `dist/`
+contains the PDF, HAL source ZIP, arXiv source ZIP, replication ZIP and SHA-256 manifest.
+The local compatibility check does not contact HAL and cannot guarantee moderation acceptance.
+
+## Verification scope
+
+- `numerics.py`: 2,989-point master-equation / closed-form comparison and bound checks.
+- `tests/test_lean_lemmas.py`: 36 finite-sample numerical and exact-rational diagnostics.
+- `sde_connections.py`: 18 checks for quantum-jump/diffusive SDEs and information metrics.
+- `verify_claims.py`: 28 checks of reported numbers, with 80-digit arithmetic where used.
+- `lean/check.sh`: `lake build`, source recheck with warnings as errors, three axiom audits.
+- `scripts/check_mutants.py`: three deliberate false variants must be rejected by Lean.
+
+The root/sign statements concerning the slope function are observations on a finite grid,
+not certified uniqueness results on a continuous interval. Compiler records are regenerated
+locally; historical Linux outputs are not used as evidence for the current build.
+
+## Files
+
+`lean/` holds the formalisation and dependency lock; `paper/` is a standalone source tree;
+`scripts/` implements reproduction, record refresh and packaging. Numerical JSON and plain-text
+records are kept with their generating scripts. Local environments, dependency caches and TeX
+intermediates are excluded from Git and from the replication package.

@@ -16,8 +16,9 @@ Two kinds of checks:
             (error ~1e-16, no subtractive cancellation), integrals by adaptive
             quadrature, inequalities on random samples and edge cases.
 
-These tests check that every Lean statement is TRUE.  They do not check that
-Lean's tactics succeed; only compiling the file against Mathlib does that.
+These tests provide independent finite-sample checks of the Lean statements.
+They do not prove the universally quantified statements or check that Lean's
+tactics succeed; compiling the file against Mathlib supplies that proof check.
 """
 import math
 import platform
@@ -25,6 +26,7 @@ import random
 import sys
 import time
 from fractions import Fraction as Q
+from pathlib import Path
 
 import numpy as np
 import scipy
@@ -304,7 +306,7 @@ def run_numeric():
 
 def run_integration():
     print("\n== [integration] Lean bound vs full master-equation QFI ==")
-    sys.path.insert(0, "..")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from numerics import qfi_master
     worst = np.inf
     for _ in range(300):

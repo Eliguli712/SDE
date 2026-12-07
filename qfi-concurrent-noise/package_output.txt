@@ -1,0 +1,4 @@
+arxiv_sources.zip 1596620 bytes
+hal_sources.zip 1597575 bytes
+qfi_concurrent_noise_hal.pdf 1004132 bytes
+replication.zip 3700460 bytes

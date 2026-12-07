@@ -1,4 +1,4 @@
-Claim-by-claim verification  |  seed-free, deterministic  |  numpy 2.5.3
+Claim-by-claim verification  |  seed-free, deterministic  |  numpy 2.4.4
 tag = where the claim appears in the paper
 
 PASS [Lem1,(3) ] master-equation QFI = closed form (3), 61x49 grid    max rel. dev. 1.2e-10
@@ -16,15 +16,15 @@ PASS [Prop 1   ] F_Q(1e3, theta*t=2) = 0.997998 (results.json)        0.997998
 PASS [Sec 6    ] F_Q(0) = q t^2 and F_Q(inf) = t^2                    q in {0.1,0.5,0.9}, theta*t in {0.5,2,5}
 PASS [Eq. (6)  ] dF/dGamma(0+) = (1-q) t^3 h(theta t), 80-digit arithm. 35 points, max rel. dev. 9.0e-29
 PASS [Eq. (6)  ] same slope from master-equation finite differences   max rel. dev. 1.7e-05
-PASS [Sec 6    ] h has exactly one zero on [1e-3, 40] (4e6 samples)   sign changes 1; |h| > 2 max|dh| away from root
+PASS [Sec 6    ] one sign change on the [1e-3, 40] sample grid        sign changes 1; |h| > 2 max|dh| away from root
 PASS [Sec 6    ] phi* = 1.676749 (bisection, 80 digits)               1.67674878895516
 PASS [Sec 6    ] h(0+) = 1/3                                          h(1e-8) = 0.33333333333333
-PASS [Sec 6    ] h > 0 on (0, phi*), h < 0 on (phi*, 40]              on the 4e6-point grid
+PASS [Sec 6    ] sampled h positive below phi*, negative above        on the 4e6-point grid
 PASS [Sec 7(4) ] dip onset in [1.6768, 1.6775], above phi*, q=0.1..0.9 1.6775 1.6770 1.6769 1.6768 1.6768
 PASS [Sec 7(4) ] bisection values equal results.json dip_threshold_theta_t_by_q 5/5
 PASS [Sec 7(4) ] F_Q(q=1/2, 5, 1) = 0.36562 < 0.5 = F_Q(0)            closed 0.36562363, master 0.36562363
 PASS [Sec 8    ] Basic.lean contains no `sorry` (comments excluded)   sha256 10f7ac54d1772620...
-PASS [Sec 8    ] compiler exit 0, no error/warning lines              exit code: 0   elapsed: 208 s
+PASS [Sec 8    ] compiler exit 0, no error/warning lines              exit code: 0   elapsed: 30 s
 PASS [Sec 8    ] 3 main results use only propext, Classical.choice, Quot.sound 3 audits
 PASS [App C    ] all 3 mutants rejected by Lean (exit 1)              3/3
 PASS [App D    ] lemma-level test suite: 36/36 passed                 36/36

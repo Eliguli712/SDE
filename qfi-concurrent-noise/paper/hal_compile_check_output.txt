@@ -14,5 +14,5 @@ PASS final run: no TeX error lines
 PASS final run: no overfull/underfull boxes
 PASS PDF produced: qfi_concurrent_noise_hal.pdf
 PASS PDF not encrypted (HAL: no protected files)
-PASS all 44 fonts embedded
-pages: 6
+PASS all 46 fonts embedded
+pages: 18

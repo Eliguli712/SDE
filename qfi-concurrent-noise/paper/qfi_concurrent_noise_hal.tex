@@ -1,221 +1,44 @@
 %% -*- latex-command: xelatex -*-
-% Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol
-% HAL edition (A4).  Same content as the full edition, plus a completed proof of Proposition 1,
-% a corrected sentence in Section 7(4), a corrected test command and Appendix F (claim-by-claim verification).
-% Build: latexmk -xelatex qfi_concurrent_noise_hal.tex   (needs figures/, attachments/, fonts/ next to it)
-\documentclass[9pt]{extarticle}
-\usepackage[a4paper,hmargin=8mm,top=8mm,bottom=11mm,footskip=5mm]{geometry}
+% Author manuscript, A4. Compile using latexmk -xelatex qfi_concurrent_noise_hal.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt,footskip=12mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,
   BoldItalicFont=lmroman10-bolditalic.otf,SlantedFont=lmromanslant10-regular.otf]
 \setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,
   BoldItalicFont=lmsans10-boldoblique.otf]
-\setmonofont{DejaVuSansMono.ttf}[Path=fonts/,Scale=0.86,BoldFont=DejaVuSansMono-Bold.ttf,
-  ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf]
+\setmonofont{DejaVuSansMono.ttf}[Path=fonts/,Scale=0.86,
+  BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf,
+  BoldItalicFont=DejaVuSansMono-BoldOblique.ttf]
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,longtable,array,tabularx}
-\usepackage{graphicx}
-\usepackage[font=footnotesize,labelfont=bf]{caption}
-\usepackage{fancyvrb}
-\usepackage{fvextra}
-\usepackage{multicol}
-\usepackage[compact,raggedright]{titlesec}
-\raggedbottom
-\titlespacing*{\section}{0pt}{1.2ex plus .4ex minus .2ex}{0.6ex plus .2ex}
-\titlespacing*{\subsection}{0pt}{1.0ex plus .3ex minus .2ex}{0.4ex plus .1ex}
-\setlength{\columnsep}{4mm}\setlength{\multicolsep}{3pt plus 1pt}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}\setlength{\floatsep}{5pt plus 2pt minus 2pt}
-\setlength{\intextsep}{5pt plus 2pt minus 2pt}\setlength{\abovecaptionskip}{3pt}
-\AtBeginDocument{\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}}
-\makeatletter\renewcommand\maketitle{\begin{center}{\LARGE\@title\par}\vskip 0.8em{\large\@author\par}\vskip 0.4em{\@date\par}\end{center}\par}\makeatother
-\usepackage{xcolor}
-\usepackage{pdflscape}
+\usepackage{graphicx,xcolor,fvextra}
+\usepackage[font=small,labelfont=bf]{caption}
 \usepackage[most]{tcolorbox}
-\usepackage{url}
-\usepackage{hyperref}
-\hypersetup{colorlinks,linkcolor=linkink,citecolor=linkink,urlcolor=urlblue,
-  pdftitle={Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol},
-  pdfauthor={Haocheng Han}}
-\usepackage{attachfile2}
-\usepackage[nameinlink,capitalise]{cleveref}
-\usepackage[title,titletoc]{appendix}
 \usepackage{placeins}
-
-% ---------------------------------------------------------------- colours
-\definecolor{linkink}{HTML}{1F4E79}
-\definecolor{urlblue}{HTML}{1A5FB4}
-\definecolor{rulegray}{HTML}{C3C2BD}
-\definecolor{muted}{HTML}{6B6A66}
-\definecolor{passgreen}{HTML}{13734F}
-\definecolor{failred}{HTML}{B3261E}
-\definecolor{okfill}{HTML}{E9F6EF}
-\definecolor{cCalc}{HTML}{2A78D6}\definecolor{fCalc}{HTML}{E3EEFB}
-\definecolor{cPos}{HTML}{1BAF7A}\definecolor{fPos}{HTML}{E2F5EE}
-\definecolor{cFish}{HTML}{EB6834}\definecolor{fFish}{HTML}{FDE9E1}
-\newcommand{\chip}[3]{\tcbox[on line,colback=#2,colframe=#1,boxrule=0.6pt,arc=2pt,
-  left=3pt,right=3pt,top=1pt,bottom=1pt]{\small #3}}
-\fvset{rulecolor=\color{rulegray}}
-
-% ---------------------------------------------------------------- generated inputs
-% ---- inlined from generated/pystyle.tex
-
-\makeatletter
-\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
-    \let\PY@ul=\relax \let\PY@tc=\relax%
-    \let\PY@bc=\relax \let\PY@ff=\relax}
-\def\PY@tok#1{\csname PY@tok@#1\endcsname}
-\def\PY@toks#1+{\ifx\relax#1\empty\else%
-    \PY@tok{#1}\expandafter\PY@toks\fi}
-\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
-    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
-\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
-
-\@namedef{PY@tok@}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@cp}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@kt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.30,0.25,0.69}{##1}}}
-\@namedef{PY@tok@n}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.30,0.25,0.69}{##1}}}
-\@namedef{PY@tok@nf}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nn}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@l}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.32,0.32,0.31}{##1}}}
-\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.32,0.32,0.31}{##1}}}
-\@namedef{PY@tok@p}{\def\PY@tc##1{\textcolor[rgb]{0.32,0.32,0.31}{##1}}}
-\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@esc}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@err}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@x}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@kp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.12,0.37,0.68}{##1}}}
-\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.30,0.25,0.69}{##1}}}
-\@namedef{PY@tok@nc}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@ni}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@ne}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@fm}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@py}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nx}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nt}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@ld}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@se}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@si}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}}
-\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.29,0.11}{##1}}}
-\@namedef{PY@tok@pm}{\def\PY@tc##1{\textcolor[rgb]{0.32,0.32,0.31}{##1}}}
-\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}}
-\@namedef{PY@tok@g}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@ge}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gh}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gp}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gs}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gu}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@ges}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.04,0.04,0.04}{##1}}}
-
-\def\PYZbs{\char`\\}
-\def\PYZus{\char`\_}
-\def\PYZob{\char`\{}
-\def\PYZcb{\char`\}}
-\def\PYZca{\char`\^}
-\def\PYZam{\char`\&}
-\def\PYZlt{\char`\<}
-\def\PYZgt{\char`\>}
-\def\PYZsh{\char`\#}
-\def\PYZpc{\char`\%}
-\def\PYZdl{\char`\$}
-\def\PYZhy{\char`\-}
-\def\PYZsq{\char`\'}
-\def\PYZdq{\char`\"}
-\def\PYZti{\char`\~}
-% for compatibility with earlier versions
-\def\PYZat{@}
-\def\PYZlb{[}
-\def\PYZrb{]}
-\makeatother
-% comments (c...) and docstrings (sd) of the Lean listing in smaller type; code tokens unchanged
-\makeatletter
-\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.42,0.42,0.40}{##1}}\def\PY@ff##1{{\fontsize{4.4}{5}\selectfont##1}}}
-\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.07,0.45,0.31}{##1}}\def\PY@ff##1{{\fontsize{4.4}{5}\selectfont##1}}}
-% every code token carries a strut of the normal line height; comment-only and blank lines do not
-\newcommand{\CodeStrut}{\rule[-1.75pt]{0pt}{5.6pt}}
-\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax \let\PY@ul=\relax \let\PY@tc=\relax \let\PY@bc=\relax \def\PY@ff##1{\CodeStrut##1}}
-\renewcommand{\theFancyVerbLine}{\fontsize{4.4}{5}\selectfont\arabic{FancyVerbLine}}
-% every verbatim line is at least 5.1pt high, so line numbers of blank lines stay clear of their neighbours
-\renewcommand{\FancyVerbFormatLine}[1]{\rule[-1.3pt]{0pt}{4.6pt}#1}
-\makeatother
-% ---- inlined from generated/stats.tex
-\newcommand{\stlines}{302}
-\newcommand{\stndef}{6}
-\newcommand{\stnlem}{24}
-\newcommand{\stnsorry}{0}
-\newcommand{\stpass}{36}
-\newcommand{\sttotal}{36}
-\newcommand{\stedges}{37}
-% ---- inlined from generated/checksums.tex
-\newcommand{\shaBasic}{10f7ac54d1772620d4aca0f49d58d62cbf7d6668f0854678c88ecb4e1c963f6e}
-\newcommand{\shaLeanZip}{77f4c9689a856854c07a9477cbb3bc8f213f056a432531c537d63af97aa7d7e3}
-\newcommand{\sizeBasic}{11,925}
-\newcommand{\sizeLeanZip}{19,257}
-% ---- inlined from generated/links.tex
-\newcommand{\siteurl}{https://github.com/Eliguli712/SDE}
-\newcommand{\siteurlprint}{\url{https://github.com/Eliguli712/SDE}}
-\newcommand{\sitelean}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/QFINoise/Basic.lean}
-\newcommand{\siteleandir}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/lean}
-\newcommand{\sitepaper}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise/paper}
-\newcommand{\sitefiles}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise}
-\newcommand{\sitelog}{https://github.com/Eliguli712/SDE/blob/main/qfi-concurrent-noise/lean/lean_output.txt}
-\newcommand{\sitereproduce}{https://github.com/Eliguli712/SDE/tree/main/qfi-concurrent-noise\#reproduce}
-\newcommand{\sitelink}[2]{\expandafter\href\expandafter{\csname site#1\endcsname}{#2}}
-
-% ---------------------------------------------------------------- theorems and macros
+\usepackage{url}
+\usepackage[pdfversion=1.7]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\usepackage{seqsplit}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+  urlcolor=blue!55!black,unicode=true,
+  pdftitle={Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol: an exactly solvable example},
+  pdfauthor={Haocheng Han},pdfsubject={Quantum metrology; Lean 4 formal verification; reproducible numerics},
+  pdfkeywords={quantum Fisher information, Lindblad equation, concurrent noise, Lean 4, Mathlib}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\textfloatsep}{16pt}
+\raggedbottom
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true,
+  frame=lines,framesep=2mm,rulecolor=\color{black!20}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
 \crefname{lemma}{Lemma}{Lemmas}
 \crefname{appendix}{Appendix}{Appendices}
-
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\bra}[1]{\langle #1\rvert}
 \newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
@@ -223,15 +46,19 @@
 \renewcommand{\Re}{\operatorname{Re}}
 \renewcommand{\Im}{\operatorname{Im}}
 \newcommand{\D}{\mathcal{D}}
-\newcommand{\attach}[2]{\textattachfile[color=0.10 0.37 0.71,description={#2},ucfilespec={\detokenize{#1}}]{attachments/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
-\usepackage{seqsplit}
-\newcommand{\sha}[1]{{\ttfamily\footnotesize\seqsplit{#1}}}
-
-\title{Concurrent noise can strictly increase the\\ quantum Fisher information of a fixed sensing protocol:\\ an exactly solvable example}
-\author{Haocheng Han\\ \small Courant Institute of Mathematical Sciences, New York University}
-\date{November 5, 2026}
-
+\newcommand{\repopath}{https://github.com/Eliguli712/SDE}
+\newcommand{\siteurlprint}{\url{https://github.com/Eliguli712/SDE}}
+\newcommand{\sitelean}{\repopath/blob/main/qfi-concurrent-noise/lean/QFINoise/Basic.lean}
+\newcommand{\siteleandir}{\repopath/tree/main/qfi-concurrent-noise/lean}
+\newcommand{\sitelink}[2]{\expandafter\href\expandafter{\csname site#1\endcsname}{#2}}
+\newcommand{\attach}[2]{\href{\repopath/tree/main/qfi-concurrent-noise}{\texttt{\detokenize{#1}}}}
+\newcommand{\sha}[1]{{\ttfamily\small\seqsplit{#1}}}
+\input{records/statistics.txt}
+\title{Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol:\\[0.3em] an exactly solvable example}
+\author{Haocheng Han\\[0.3em]\small Courant Institute of Mathematical Sciences, New York University}
+\date{November 28, 2026}
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
@@ -240,22 +67,22 @@ quantum Fisher information (QFI). We show that the conclusion fails when the noi
 \emph{during} the encoding and does not commute with its generator. In a three-level system with
 Hamiltonian $H=\theta G$ and a single incoherent jump $L=\sqrt\Gamma\,\ket{+}\!\bra{g}$, we solve
 the master equation exactly and prove, using nothing beyond the definition of Fisher information,
-that for the same initial state, evolution time and (optimal) measurement,
+that for the same initial state and evolution time, with the QFI optimised over measurements,
 \[
 \FQ(\Gamma)\;\ge\;\frac{\Gamma^2(\Re K)^2}{1-e^{-\Gamma t}}\;>\;0\;=\;\FQ(0)
 \qquad\text{for every }\theta\in\mathbb R,\ t>0,\ \Gamma>0 .
 \]
 The key step is the strict positivity of an elementary integral $\Re K$, which follows from two
-integrations by parts. As $\Gamma\to\infty$ the QFI rises to $t^2$, which equals the noiseless
-optimum and is a hard ceiling for any $\theta$-independent noise or control. If the initial state is
-already partially sensitive, the improvement survives for large $\Gamma$ but the dependence on
-$\Gamma$ becomes non-monotone: weak noise lowers the QFI whenever $\theta t>\varphi^*\approx1.6767$.
-The analytic core is machine-checked in Lean~4/Mathlib, and every claim is checked against a
-direct numerical solution of the master equation. The Lean project, the numerical code and this
+integrations by parts. As $\Gamma\to\infty$ the QFI approaches $t^2$, the noiseless optimum and
+the spectral-width ceiling. For partially sensitive initial states, sufficiently strong noise
+still improves the QFI, while weak noise can lower it. The initial slope changes sign near
+$|\theta|t=1.6767$ on the sampled grid.
+The real-variable analytic core is machine-checked in Lean~4/Mathlib. Direct numerical
+solutions of the master equation check the QFI formula and inequalities on finite grids. The Lean project, the numerical code and this
 document's LaTeX source are linked in \cref{sec:availability}; the complete verification record
 is in \cref{app:leanmap,app:source,app:compiler,app:tests,app:repro,app:claims}.
 \end{abstract}
-\begin{multicols}{2}
+
 
 \section{Motivation}
 
@@ -320,15 +147,15 @@ v=\int_0^t\Gamma e^{-\Gamma s}e^{-i\theta(t-s)}\,ds=\frac{\Gamma\,(e^{-i\theta t
 \end{lemma}
 
 \begin{proof}
-Since $L^\dagger L=\proj g$, $H\ket g=0$, and $L$ annihilates $\mathrm{span}\{\ket a,\ket b\}$, the
+Since $L^\dagger L=\Gamma\proj g$, $H\ket g=0$, and $L$ annihilates $\mathrm{span}\{\ket a,\ket b\}$, the
 master equation splits into three parts. First, $\dot\rho_{gg}=-\Gamma\rho_{gg}$. Second, the
 coherences $\rho_{gx}$ ($x\in\{a,b\}$) obey a homogeneous linear equation and start at zero, so they
 stay zero. Third, the $\{a,b\}$ block obeys
 $\dot\rho_{ab}=-i[H,\rho_{ab}]+\Gamma\rho_{gg}\proj{+}$. Variation of constants gives
 $\rho_{ab}(t)=\int_0^t\Gamma e^{-\Gamma s}\proj{\psi_{t-s}}\,ds$ with
 $\ket{\psi_u}=e^{-i\theta G u}\ket+=(e^{-i\theta u/2}\ket a+e^{i\theta u/2}\ket b)/\sqrt2$. Equivalently,
-in the quantum-jump picture~\cite{Dalibard1992} the environment fires exactly once, at an
-exponentially distributed time $s$, after which the phase accumulates for the remaining time $t-s$.
+in the quantum-jump picture~\cite{Dalibard1992} the first jump time $s$ is exponentially
+distributed. If $s<t$, the phase accumulates for the remaining time $t-s$, with no further jumps.
 Reading off $\langle a|\psi_u\rangle\langle\psi_u|b\rangle=e^{-i\theta u}/2$ gives
 \eqref{eq:solution}.
 \end{proof}
@@ -392,11 +219,12 @@ $\theta$-independent, so $\FQ(0)=0$.
 For $\Gamma>0$ use the measurement $\{\proj g,\proj{n_+},\proj{n_-}\}$ with
 $\ket{n_\pm}=(\ket a\pm e^{i\alpha}\ket b)/\sqrt2$. By \eqref{eq:solution},
 $p_g=e^{-\Gamma t}$, which does not depend on $\theta$, and $p_\pm=\tfrac12[w\pm\Re(e^{i\alpha}v)]$.
-Choose $\alpha=-\arg\partial_\theta v$, so that $\partial_\theta p_\pm=\pm\tfrac12|\partial_\theta v|$.
+Differentiating \eqref{eq:solution} under the integral gives
+$\partial_\theta v=-i\Gamma e^{-i\theta t}K$, which is nonzero by \cref{lem:reK}.
+At a fixed nominal parameter value choose $\alpha=-\arg\partial_\theta v$, hold this measurement fixed when differentiating, and obtain $\partial_\theta p_\pm=\pm\tfrac12|\partial_\theta v|$.
 Then $|x|=|\Re(e^{i\alpha}v)|<w$: for $\theta\ne0$, $|v|<w$ by the strict triangle inequality; at
 $\theta=0$, $v$ is real and $e^{i\alpha}v$ is imaginary. \Cref{lem:fisher} gives
-$\FQ\ge I\ge|\partial_\theta v|^2/w$. Differentiating \eqref{eq:solution} under the integral gives
-$\partial_\theta v=-i\Gamma e^{-i\theta t}K$, hence
+$\FQ\ge I\ge|\partial_\theta v|^2/w$. The derivative identity gives
 $|\partial_\theta v|^2=\Gamma^2|K|^2\ge\Gamma^2(\Re K)^2$, and \cref{lem:reK} makes the bound strictly
 positive.
 \end{proof}
@@ -414,8 +242,8 @@ which is the function \texttt{R} formalised in \cref{sec:lean}.
 \section{The ceiling, and what the noise is actually doing}
 
 \begin{proposition}\label{prop:ceiling}
-For $H=\theta G+H_0(t)$ with any $\theta$-independent $H_0$ and any $\theta$-independent Lindblad
-noise, $\FQ\le t^2(\lambda_{\max}-\lambda_{\min})^2$, where $\lambda_{\max}$ and $\lambda_{\min}$ are
+In finite dimension, for $H=\theta G+H_0(t)$ with bounded, piecewise-continuous
+$\theta$-independent controls and Lindblad operators, $\FQ\le t^2(\lambda_{\max}-\lambda_{\min})^2$, where $\lambda_{\max}$ and $\lambda_{\min}$ are
 the extreme eigenvalues of $G$. For \eqref{eq:model} the right-hand side is $t^2$, and
 $\FQ(\Gamma)\to t^2$ as $\Gamma\to\infty$.
 \end{proposition}
@@ -442,8 +270,8 @@ analytic in $\theta$ and converge uniformly on a complex neighbourhood, so $\rho
 and $\partial_\theta\rho^{(n)}_\theta\to\partial_\theta\rho_\theta$. For a fixed POVM,
 $\sum_k(\partial_\theta p_k)^2/p_k$ is lower semicontinuous in $(p,\partial_\theta p)$, and $\FQ$ is
 their supremum, so $\FQ(\rho_\theta)\le\liminf_n\FQ^{(n)}\le t^2(\lambda_{\max}-\lambda_{\min})^2$.
-For this model the bound is checked numerically in \cref{app:claims}. The limit follows
-from \eqref{eq:solution}: $w\to1$ and $v\to e^{-i\theta t}$.
+For this model the bound is checked numerically in \cref{app:claims}. For the limit, $w\to1$ and $\partial_\theta v\to-it e^{-i\theta t}$, so the lower bound
+$|\partial_\theta v|^2/w\to t^2$; the ceiling then gives $\FQ\to t^2$.
 \end{proof}
 
 So the strict increase is real, but it is bounded by what an optimal noiseless protocol (prepare
@@ -455,8 +283,9 @@ non-commutation $[G,L]\neq0$ is essential.
 
 Replace the initial state by $\rho_0=(1-q)\proj g+q\proj+$ with $0<q<1$. The same computation gives
 $v_q=qe^{-i\theta t}+(1-q)v$ and $w_q=1-(1-q)e^{-\Gamma t}$. It follows that
-$\FQ(0)=qt^2$ and $\FQ(\infty)=t^2$, so the QFI still increases strictly for all sufficiently large
-$\Gamma$. Expanding \eqref{eq:closedform} to first order in $\Gamma$ gives
+$\FQ(0)=qt^2$ and $\lim_{\Gamma\to\infty}\FQ(\Gamma)=t^2$, so $\FQ(\Gamma)>\FQ(0)$
+for all sufficiently large $\Gamma$. For $\theta\ne0$, expanding \eqref{eq:closedform}
+to first order in $\Gamma$ gives
 \begin{equation}
 \begin{split}
 \partial_\Gamma\FQ\big|_{\Gamma=0^+}&=(1-q)\,t^3\,h(\theta t),\\
@@ -464,8 +293,15 @@ h(\varphi)&=\frac{2(1-\cos\varphi)}{\varphi^2}-1\\&\quad+\frac{(\varphi\cos\varp
 \end{split}
 \label{eq:slope}
 \end{equation}
-Numerically, $h$ has a single zero on $(0,40]$, at $\varphi^*=1.676749$. It is positive below
-$\varphi^*$ (with $h(0^+)=1/3$) and negative above. Hence for $\theta t>\varphi^*$ weak noise first
+At $\theta=0$ the sensing block stays pure and only the first term of \eqref{eq:closedform}
+contributes. The expansions $w_q=q+(1-q)\Gamma t+O(\Gamma^2)$ and
+$\partial_\theta v_q=-i[qt+(1-q)\Gamma t^2/2]+O(\Gamma^2)$ give
+$\partial_\Gamma\FQ|_{\Gamma=0^+}=0$ at this point.
+
+On a grid of $4{,}000{,}001$ points in $[10^{-3},40]$, $h$ has one sign change.
+High-precision bisection locates a root at $\varphi^*\approx1.676749$. The sampled values are positive
+below this root and negative above it. The limit through nonzero phases is $h(0^+)=1/3$. Wherever
+$h(\theta t)<0$, weak noise first
 \emph{lowers} the QFI. Pumped amplitude arriving at different times carries different phases, and it
 smears the coherence that is already present. The sign of the slope does not depend on $q$. The
 statement ``$\FQ(\Gamma)>\FQ(0)$ for every $\Gamma>0$'' therefore holds in the $q=0$ setting of
@@ -474,7 +310,7 @@ statement ``$\FQ(\Gamma)>\FQ(0)$ for every $\Gamma>0$'' therefore holds in the $
 \section{Numerical verification}\label{sec:numerics}
 
 All checks use $t=1$; $\FQ/t^2$ depends only on $(\Gamma t,\theta t)$. The script that performs them
-is \attach{numerics.py}{numerical checks (Python)} (attached to this PDF, and in the
+is \attach{numerics.py}{numerical checks (Python)} (included in the
 replication package of \cref{sec:availability}); its output is reproduced in \cref{app:repro}.
 Every quantitative statement of this paper is re-checked, claim by claim, by
 \attach{verify_claims.py}{claim-by-claim verification (Python)}; its output is in \cref{app:claims}.
@@ -485,7 +321,7 @@ Every quantitative statement of this paper is re-checked, claim by claim, by
   then computed with the symmetric-logarithmic-derivative formula
   $\FQ=\sum_{\lambda_i+\lambda_j>0}2|\langle i|\partial_\theta\rho|j\rangle|^2/(\lambda_i+\lambda_j)$.
   On a $61\times49$ grid ($\Gamma t\in[10^{-3},10^3]$ log-spaced, $\theta t\in[0,12]$), the
-  largest relative deviation from \eqref{eq:closedform} is $1.2\times10^{-10}$. Moreover $\FQ(0)=0$
+  largest relative deviation from \eqref{eq:closedform} is $\masterError$. Moreover $\FQ(0)=0$
   to machine precision, and the smallest grid value with $\Gamma>0$ is $7.6\times10^{-6}>0$ (at
   $\Gamma t=10^{-3}$, $\theta t=12$).
 \item \textbf{Bound chain.} At every grid point we checked
@@ -493,7 +329,7 @@ Every quantitative statement of this paper is re-checked, claim by claim, by
   $I_{\text{explicit}}$ is the Fisher information of the measurement used in the proof.
 \item \textbf{Key lemma.} We compared adaptive quadrature of $\Re K$, the closed form, and the
   right-hand side of \eqref{eq:ibp} for $\Gamma t\in\{10^{-3},\dots,30\}$ and $\theta t\in[0,80]$.
-  They agree to $1.2\times10^{-10}$, and $\min(1+\theta^2)\Re K=2.0\times10^{-3}>0$.
+  Their largest absolute deviation is $\integralError$, and $\min(1+\theta^2)\Re K=2.0\times10^{-3}>0$.
 \item \textbf{Non-monotonicity.} The slope~\eqref{eq:slope} matches finite differences of the exact
   QFI. A bisection on the onset of a dip gives values from $1.6775$ ($q=0.1$) down to
   $1.6768$ ($q=0.9$), just above $\varphi^*=1.676749$: the bisection registers a dip only once it
@@ -501,8 +337,9 @@ Every quantitative statement of this paper is re-checked, claim by claim, by
   $\FQ=0.36562<0.5=\FQ(0)$.
 \end{enumerate}
 
-\begin{table*}[t]
+\begin{table}[htbp]
 \centering\small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}c cccc@{}}
 \toprule
 $\theta t$ & $\Gamma t=0.1$ & $\Gamma t=1$ & $\Gamma t=10$ & $\Gamma t=100$\\
@@ -516,42 +353,39 @@ $\theta t$ & $\Gamma t=0.1$ & $\Gamma t=1$ & $\Gamma t=10$ & $\Gamma t=100$\\
 $\Gamma^2(\Re K)^2/(1-e^{-\Gamma t})$, with $q=0$. The closed form~\eqref{eq:closedform}
 reproduces the first number in every cell to all digits shown. For all of these, $\FQ(0)=0$.}
 \label{tab:values}
-\end{table*}
+\end{table}
 
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig1_qfi_vs_gamma.pdf}
-\captionof{figure}{$\FQ/t^2$ versus noise strength for the protocol \eqref{eq:model}. Solid lines: closed
+\includegraphics[width=0.88\linewidth]{figures/fig1_qfi_vs_gamma.pdf}
+\caption{$\FQ/t^2$ versus noise strength for the protocol \eqref{eq:model}. Solid lines: closed
 form~\eqref{eq:closedform}. Dots: full master equation with exact SLD. Dashed lines: the lower bound
 of \cref{thm:main}. Every curve starts at $\FQ(0)=0$ and approaches the noiseless optimum $t^2$.}
 \label{fig:main}
-\end{minipage}\par\smallskip
+\end{figure}
 
-\par\smallskip\noindent\begin{minipage}{\linewidth}
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig2_qfi_map.pdf}
-\captionof{figure}{$\FQ/t^2$ over the $(\Gamma t,\theta t)$ plane on a logarithmic colour scale, with $q=0$. It
+\includegraphics[width=0.86\linewidth]{figures/fig2_qfi_map.pdf}
+\caption{$\FQ/t^2$ over the $(\Gamma t,\theta t)$ plane on a logarithmic colour scale, with $q=0$. It
 is strictly positive everywhere for $\Gamma>0$; the contours mark $0.01$, $0.1$, $0.5$ and $0.9$.}
 \label{fig:map}
-\end{minipage}\par\smallskip
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[htbp]
 \centering
-\begin{minipage}[c]{0.6\textwidth}
-\includegraphics[width=\linewidth]{figures/fig3_nonmonotone.pdf}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.37\textwidth}
+\includegraphics[width=0.98\linewidth]{figures/fig3_nonmonotone.pdf}
 \caption{(a) With a partially sensitive initial state ($q=\tfrac12$), $\FQ(\Gamma)/\FQ(0)$ dips
-below $1$ for weak noise when $\theta t>\varphi^*$ before rising to $1/q$. Lines: closed form; dots:
-master equation. (b) The slope function $h$ of \eqref{eq:slope} and its zero $\varphi^*$.}
+below $1$ at the plotted phases $2$ and $5$ before approaching $1/q$. Lines show the
+closed form and dots the master equation. (b) The slope function $h$ of \eqref{eq:slope}
+and its numerically located zero.}
 \label{fig:nonmono}
-\end{minipage}
-\end{figure*}
+\end{figure}
 
 \section{Lean formalisation}\label{sec:lean}
 
 The file \texttt{QFINoise/Basic.lean} (Lean~4.35.0, Mathlib~v4.35.0) formalises and machine-checks the
-analytic core of the argument. It can be \sitelink{lean}{read online}, opened from the attachment
+analytic core of the argument. It can be \sitelink{lean}{read online}, read in the replication package
 \attach{Basic.lean}{QFINoise/Basic.lean, the Lean source}, or read in full in \cref{app:source}. To
 avoid measure theory, $\Re K$ is characterised as the solution of $y''=e^{-\Gamma t}\cos\theta t$
 with $y(0)=y'(0)=0$; by Cauchy's formula for repeated integration this is exactly
@@ -582,14 +416,19 @@ theorem cfi_strictly_positive ... : 0 < (Fisher information of the explicit meas
 over measurements are \emph{not} formalised. They are verified by hand and numerically
 (\cref{sec:numerics}).
 
-\medskip\noindent\textbf{Status.} The file compiles against Mathlib~v4.35.0 (commit
-\texttt{56a0058}, built from source) with no errors, no warnings and no \texttt{sorry}.
-\texttt{\#print axioms} reports that \texttt{R\_pos}, \texttt{fisher\_two\_outcome} and
-\texttt{cfi\_strictly\_positive} use only \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. Three deliberately wrong mutants of the file are all rejected. The first
-compilation surfaced import, naming and tactic-plumbing errors; fixing them changed no mathematical
-statement. The compiler output, the first-compilation errors with their fixes, and the mutation
-results are in \cref{app:compiler}; a lemma-by-lemma map is in \cref{app:leanmap}.
+\medskip\noindent\textbf{Local verification.} The project passes both commands:
+\begin{Verbatim}
+lake build
+lake env lean -DwarningAsError=true QFINoise/Basic.lean
+\end{Verbatim}
+The environment uses Lean~4.35.0 and Mathlib~v4.35.0 (commit \texttt{56a0058}).
+Lake prints advisory warnings about the legacy import syntax. The direct source check
+treats Lean warnings as errors. The required Mathlib modules are obtained from
+the official precompiled cache. The three audited results use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Three deliberately wrong mutants are
+rejected. Current compiler, mutation and numerical records are given in the appendices.
+The Lindblad solution, the identification of the closed form with its integral, and the
+supremum over quantum measurements remain outside the Lean formalisation.
 
 \section{Summary}
 
@@ -597,60 +436,45 @@ A fixed sensing protocol can gain quantum Fisher information from noise, strictl
 of the parameter, provided the noise acts during the encoding and does not commute with the
 generator. In the example here the gain is exactly computable and provably bounded by the noiseless
 optimum. With a partially sensitive initial state, the same mechanism produces a non-monotone
-response to noise, with a sharp threshold $\theta t=\varphi^*\approx1.6767$. For the interview
+response to noise, with a numerically located onset $\theta t=\varphi^*\approx1.6767$. For the interview
 question this separates three levels of answer: comparing different experiments (not the question);
 noise rescuing a bad fixed measurement (classical Fisher information only); and noise raising the
 QFI itself (this note).
 
+
+\FloatBarrier
 \section{Code and data availability}\label{sec:availability}
+The source code, numerical data, Lean project and LaTeX manuscript are available in the public
+repository \siteurlprint, in \texttt{qfi-concurrent-noise/}. The replication archive contains
+\texttt{numerics.py}, \texttt{figures.py}, the three verification suites, the pinned Python
+requirements, the pinned Lean/Mathlib manifest, and the scripts needed to rerun every stage.
+The LaTeX source archive includes the figures, code font and current verification records;
+it compiles independently of the Python and Lean installations. No external webpage is
+needed to build or read the manuscript.
 
-\noindent Every file below is in the public repository \siteurlprint, folder
-\texttt{qfi-concurrent-noise/}. Each \emph{online} link opens the file or folder there, and GitHub's
-\emph{Download ZIP} button gives the whole repository. Files marked \emph{attached} are also embedded in this PDF: click the blue file name in
-a viewer that supports PDF file attachments (Acrobat, Okular, Skim, Firefox). The same files are
-deposited with this HAL record as annex files.
-
-\begin{table*}[t]
-\centering\footnotesize
-% plain tabular (not tabularx): tabularx typesets its body several times, which breaks
-% attachfile2's one-time embedding of each file under XeLaTeX
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.39\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
-File & Contents & Where \\
+Location & Contents\\
 \midrule
-\texttt{QFINoise/Basic.lean} & Lean source, \stlines\ lines, \sizeBasic\ bytes &
-  \sitelink{lean}{online}; attached: \attach{Basic.lean}{QFINoise/Basic.lean} \\
-\texttt{qfinoise\_lean.zip} & Lean project: lakefile, toolchain, source, \texttt{check.sh},
-  compiler logs, mutants &
-  \sitelink{leandir}{online} (\texttt{lean/}); attached: \textattachfile[color=0.10 0.37 0.71,description={Lean project (zip)},ucfilespec={\detokenize{qfinoise_lean.zip}},mimetype={application/zip}]{attachments/qfinoise_lean.zip.bin}{\texttt{\detokenize{qfinoise_lean.zip}}} \\
-\texttt{paper/} & LaTeX source of this document and this PDF; compiles on
-  its own with \texttt{latexmk -xelatex} & \sitelink{paper}{online} \\
-\texttt{qfi-concurrent-noise/} & everything: numerics, figures,
-  tests, claim checks, Lean project, LaTeX source and this PDF & \sitelink{files}{online} \\
-\texttt{lean\_output.txt} & final Lean compiler output & \sitelink{log}{online} \\
-\texttt{numerics.py} & numerical checks of \cref{sec:numerics} & attached:
-  \attach{numerics.py}{numerical checks (Python)} \\
-\texttt{test\_lean\_lemmas.py} & lemma-level test suite (\cref{app:tests}) & attached:
-  \attach{test_lean_lemmas.py}{lemma-level test suite (Python)} \\
-\texttt{verify\_claims.py} & claim-by-claim verification (\cref{app:claims}) & attached:
-  \attach{verify_claims.py}{claim-by-claim verification (Python)} \\
-\texttt{figures.py} & draws \cref{fig:main,fig:map,fig:nonmono} & attached:
-  \attach{figures.py}{figure script (Python)} \\
+\texttt{lean/QFINoise/Basic.lean} & Analytic core and three axiom audits\\
+\texttt{lean/lake-manifest.json} & Exact Mathlib and transitive dependency commits\\
+\texttt{requirements.lock.txt} & Python packages used in this reproduction\\
+\texttt{scripts/reproduce.py} & Run all verification and document stages\\
+\texttt{scripts/prepare\_paper.py} & Refresh figures, records and checksums\\
+\texttt{scripts/package.py} & Create source and replication archives\\
+\texttt{reproduction.json} & Machine-readable local environment and stage results\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\end{center}
 
-\medskip
-\begin{minipage}{\textwidth}
-\noindent SHA-256 checksums of the two files embedded here; their copies in the repository
-(\texttt{lean/QFINoise/Basic.lean}, \texttt{paper/attachments/qfinoise\_lean.zip.bin}) have the same checksums.\\[3pt]
-\begin{tabular}{@{}l l@{}}
-\texttt{Basic.lean} & \sha{\shaBasic}\\
-\texttt{qfinoise\_lean.zip} (attached) & \sha{\shaLeanZip}
-\end{tabular}
-\end{minipage}
-\end{table*}
+The SHA-256 digest of \texttt{Basic.lean} is
+\begin{quote}\sha{\shaBasic}\end{quote}
+The formalised scope is the real-variable analytic core. The full quantum model and
+measurement interpretation are established by the mathematical argument and independently
+checked on finite numerical grids; they are not claimed as an end-to-end Lean formalisation.
 
-\begin{thebibliography}{9}\footnotesize
+\begin{thebibliography}{9}\small
 \bibitem{BraunsteinCaves1994} S.~L. Braunstein and C.~M. Caves, Statistical distance and the
 geometry of quantum states, \emph{Phys. Rev. Lett.} \textbf{72}, 3439 (1994).
 \bibitem{Petz1996} D.~Petz, Monotone metrics on matrix spaces, \emph{Linear Algebra Appl.}
@@ -665,694 +489,89 @@ processes in quantum optics, \emph{Phys. Rev. Lett.} \textbf{68}, 580 (1992).
 single-parameter quantum estimation, \emph{Phys. Rev. Lett.} \textbf{98}, 090401 (2007).
 \end{thebibliography}
 
-% =====================================================================================
-\end{multicols}
-\begin{appendices}
+\FloatBarrier
+\clearpage
+\appendix
 \crefalias{section}{appendix}
-\begin{multicols}{2}\footnotesize
+\section{Formalisation map}\label{app:leanmap}
+The unchanged Lean source has \leanLines\ lines, six definitions and 24 lemmas or theorems.
+The functions \texttt{R}, \texttt{R1}, \texttt{u}, \texttt{Y}, \texttt{Y1} and \texttt{E}
+encode the closed form and auxiliary functions. The proof follows the sequence
+\[
+ E'\ge0,\quad E>0,\quad Y'>0,\quad Y>0,\quad R>0,
+\]
+then combines \texttt{fisher\_two\_outcome}, \texttt{modsq\_ge\_re\_sq} and
+\texttt{final\_bound\_pos} to prove \texttt{cfi\_\allowbreak strictly\_\allowbreak positive}. The hypotheses
+\texttt{hx} and \texttt{hd} of that last theorem express the measurement and derivative
+identities supplied by the paper. The correspondence between the ODE and the integral
+is explained mathematically rather than formalised in Mathlib's interval-integral API.
 
-\section{Lean formalisation: code map}\label{app:leanmap}
-
-\begin{tcolorbox}[colback=okfill,colframe=passgreen,boxrule=0.7pt,arc=2pt,
-  title={\textbf{Compiler status: compiles, no errors, no warnings, no \texttt{sorry}}},
-  coltitle=black,colbacktitle=okfill]
-\texttt{lake env lean QFINoise/Basic.lean} exits with code~0 under Lean~4.35.0 and
-Mathlib~v4.35.0 (commit \texttt{56a0058}). Mathlib was built from source (2{,}204 build jobs).
-\texttt{\#print axioms} shows that \texttt{R\_pos}, \texttt{fisher\_two\_outcome} and
-\texttt{cfi\_strictly\_positive} depend only on Lean's three standard axioms (\texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound}), and not on \texttt{sorryAx}. Three deliberately
-wrong variants of the file are all rejected (\cref{app:compiler}).
-\end{tcolorbox}
-
-\medskip
-\noindent\textbf{At a glance.}
-\stlines\ lines \;·\; \stndef\ definitions \;·\; \stnlem\ lemmas/theorems \;·\;
-\stnsorry\ \texttt{sorry} \;·\; \stedges\ lemma-to-lemma dependencies \;·\;
-Lean: \textcolor{passgreen}{\textbf{compiles}} \;·\;
-tests: \textcolor{passgreen}{\textbf{\stpass/\sttotal\ passed}} \;·\;
-mutants: \textcolor{passgreen}{\textbf{3/3 rejected}}.
-
-\medskip
-\noindent\textbf{Imports.} Four Mathlib modules:
-\begin{Verbatim}[fontsize=\footnotesize,xleftmargin=1.5em]
-Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-Mathlib.Analysis.SpecialFunctions.ExpDeriv
-Mathlib.Analysis.Calculus.Deriv.MeanValue
-\end{Verbatim}
-
-\noindent\textbf{Notation.} Lean \texttt{a}, \texttt{b}, \texttt{t} are $\Gamma$, $\theta$, $t$.
-
-\subsection*{Proof structure}
-
-The lemma graph (\cref{fig:deps}) has three layers. The calculus lemmas \chip{cCalc}{fCalc}{blue}
-compute the derivatives and initial values. The positivity lemmas \chip{cPos}{fPos}{green} turn
-them into $E>0$, then $Y>0$, then $\Re K>0$. The Fisher-information lemmas
-\chip{cFish}{fFish}{orange} assemble \cref{thm:main}. The three results that correspond to numbered
-statements in the paper have thick borders.
-
-\begin{figure*}[t]
+\begin{figure}[htbp]
 \centering
-\begin{minipage}[b]{0.36\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figures/defs.pdf}
-\caption{Definitions. A dashed arrow means ``is used in the definition of''. \texttt{R} is $\Re K$
-and \texttt{R1} its $t$-derivative. \texttt{u}$\,=1-\cos bt$. \texttt{Y}, \texttt{Y1} and
-\texttt{E} are the auxiliary functions that turn the integration by parts \eqref{eq:ibp} into two
-monotonicity arguments.}
-\label{fig:defs}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.58\textwidth}
-\centering
-\includegraphics[width=\linewidth]{figures/deps.pdf}
-\caption{Dependency graph of all \stnlem\ lemmas and theorems. An arrow $A\to B$ means that $B$'s
-statement or proof uses $A$. Definitions are omitted (see \cref{fig:defs}). Colours mark the
-layer: \chip{cCalc}{fCalc}{calculus} \chip{cPos}{fPos}{positivity} \chip{cFish}{fFish}{Fisher
-information}. Thick borders mark \cref{lem:reK} (\texttt{R\_pos}), \cref{lem:fisher}
-(\texttt{fisher\_two\_outcome}) and the \cref{thm:main} chain (\texttt{cfi\_strictly\_positive}).}
+\includegraphics[width=0.32\linewidth]{figures/defs.pdf}\hfill
+\includegraphics[width=0.62\linewidth]{figures/deps.pdf}
+\caption{Definitions (left) and dependencies between lemmas (right). Blue marks calculus,
+green marks positivity, and orange marks the Fisher-information inequalities. The graphs
+describe the unchanged 302-line source file.}
 \label{fig:deps}
-\end{minipage}
-\end{figure*}
-
-\subsection*{Declaration map}
-
-``exact'' = the algebraic goal checked as a rational identity with exact arithmetic;
-``numeric'' = derivatives, values or inequalities checked in floating point; ``via dependents'' =
-no direct test, but every lemma that uses it is tested (\cref{app:tests}).
-
-% ---- inlined from generated/table.tex
-\begin{table*}[t]
-\scriptsize
-\begin{tabular}{@{}>{\raggedright}p{0.235\linewidth} c l >{\raggedright}p{0.285\linewidth} l@{}}
-\toprule
-Declaration & Lines & Role & Paper counterpart & Tests\tabularnewline
-\midrule
-\texttt{R} & 39--42 & def & $\Re K$ in closed form (\cref{rem:K}) & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{R1} & 45--46 & def & $\partial_t \Re K$ & \textcolor{muted}{via dependents} \tabularnewline
-\texttt{u} & 49--49 & def & $1-\cos\theta t$ & \textcolor{muted}{via dependents} \tabularnewline
-\texttt{Y} & 52--52 & def & $\theta^2\Re K-e^{-\Gamma t}(1-\cos\theta t)$, \eqref{eq:ibp} & \textcolor{muted}{via dependents} \tabularnewline
-\texttt{Y1} & 55--56 & def & $Y'$ & \textcolor{muted}{via dependents} \tabularnewline
-\texttt{E} & 59--59 & def & $\int_0^t e^{-\Gamma s}(1-\cos\theta s)\,ds$ & \textcolor{muted}{via dependents} \tabularnewline
-\texttt{hasDerivAt\_lin} & 63--64 & calculus & $(ct)'=c$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{hasDerivAt\_expneg} & 66--68 & calculus & $(e^{-at})'=-a\,e^{-at}$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{hasDerivAt\_cosb} & 70--72 & calculus & $(\cos bt)'=-b\sin bt$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{hasDerivAt\_sinb} & 74--76 & calculus & $(\sin bt)'=b\cos bt$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{R\_zero} & 80--81 & calculus & $y(0)=0$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{R1\_zero} & 83--84 & calculus & $y'(0)=0$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{hasDerivAt\_R} & 86--98 & calculus & $R'=R_1$: $R$ solves $y''=e^{-\Gamma t}\cos\theta t$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{hasDerivAt\_R1} & 100--109 & calculus & $R_1'=e^{-\Gamma t}\cos\theta t$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{hasDerivAt\_expu} & 113--119 & calculus & $(e^{-at}u)'=-a\,e^{-at}u+e^{-at}\,b\sin bt$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{hasDerivAt\_Y} & 121--126 & calculus & $Y'=Y_1$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{hasDerivAt\_E} & 128--138 & calculus & $E'=e^{-at}(1-\cos bt)$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{Y\_zero} & 140--141 & calculus & $Y(0)=0$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{E\_zero} & 143--144 & calculus & $E(0)=0$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{Y1\_eq} & 146--150 & positivity & $Y'=2\Gamma e^{-\Gamma t}u+\Gamma^2E$ & \textcolor{passgreen}{\textbf{pass}} (exact) \tabularnewline
-\texttt{u\_nonneg} & 154--156 & positivity & $1-\cos bt\ge0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{u\_pos} & 159--170 & positivity & $1-\cos\theta s>0$ on $(0,\pi/|\theta|)$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{E\_monotone} & 172--177 & positivity & $E'\ge0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{E\_pos} & 179--197 & positivity & $E(t)>0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{Y\_pos} & 199--213 & positivity & $Y(t)>0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\textbf{\texttt{R\_pos}} & 217--243 & positivity & \textbf{\Cref{lem:reK}}: $\Re K>0$ & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\textbf{\texttt{fisher\_two\_outcome}} & 249--262 & Fisher & \textbf{\Cref{lem:fisher}} & \textcolor{passgreen}{\textbf{pass}} (exact, numeric) \tabularnewline
-\texttt{modsq\_ge\_re\_sq} & 265--266 & Fisher & $\Gamma^2|K|^2\ge\Gamma^2(\Re K)^2$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\texttt{final\_bound\_pos} & 269--276 & Fisher & bound in \eqref{eq:main} is $>0$ & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\textbf{\texttt{cfi\_strictly\_positive}} & 282--295 & Fisher & \textbf{\Cref{thm:main}} chain (explicit measurement) & \textcolor{passgreen}{\textbf{pass}} (numeric) \tabularnewline
-\bottomrule
-\end{tabular}
-\end{table*}
+\end{figure}
+\FloatBarrier
 
 \section{Lean source}\label{app:source}
-
-The complete file \texttt{QFINoise/Basic.lean}, with line numbers as in the declaration map. Also
-available \sitelink{lean}{online} and as the attachment \attach{Basic.lean}{QFINoise/Basic.lean}.
-
-% ---- inlined from generated/code.tex (Pygments, Lean 4 lexer)
-\end{multicols}
-{\setlength{\columnsep}{5mm}\begin{multicols}{3}
-\begin{Verbatim}[commandchars=\\\{\},numbers=left,firstnumber=1,stepnumber=1,fontsize=\fontsize{5.4}{0.1}\selectfont,numbersep=3pt,framesep=1.5mm,rulecolor=\color{rulegray},frame=lines,breaklines,breakindent=1.5em,formatcom={\lineskip=0.5pt\lineskiplimit=0pt}]
-\PY{c}{/\PYZhy{}}
-\PY{c+cm}{  Analytic core of: \PYZdq{}Concurrent noise strictly increases the quantum Fisher}
-\PY{c+cm}{  information of a fixed sensing protocol\PYZdq{}.}
-
-\PY{c+cm}{  Notation (paper ↔ Lean):  Γ ↔ a,  θ ↔ b,  t ↔ t.}
-
-\PY{c+cm}{  Re K(t) := ∫₀ᵗ (t }\PY{c+cm}{\PYZhy{}}\PY{c+cm}{ s) e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a s\PYZcb{} cos (b s) ds is, by Cauchy\PYZsq{}s formula for repeated}
-\PY{c+cm}{  integration, the unique solution of  y\PYZsq{}\PYZsq{} = e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a t\PYZcb{} cos (b t),  y(0) = y\PYZsq{}(0) = 0.}
-\PY{c+cm}{  We define its closed form `R a b t`, prove here that it satisfies exactly that}
-\PY{c+cm}{  initial}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{value problem (`R\PYZus{}zero`, `R1\PYZus{}zero`, `hasDerivAt\PYZus{}R`, `hasDerivAt\PYZus{}R1`), and}
-\PY{c+cm}{  prove the key lemma of the paper, `R\PYZus{}pos`: Re K \PYZgt{} 0 for every a \PYZgt{} 0, t \PYZgt{} 0, b.}
-
-\PY{c+cm}{  The proof of `R\PYZus{}pos` is the integration}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{by}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{parts argument of the paper written}
-\PY{c+cm}{  as two monotonicity arguments:}
-\PY{c+cm}{     Y(t) := b² R(t) }\PY{c+cm}{\PYZhy{}}\PY{c+cm}{ e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a t\PYZcb{} (1 }\PY{c+cm}{\PYZhy{}}\PY{c+cm}{ cos b t),}
-\PY{c+cm}{     Y\PYZsq{}(t) = 2 a e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a t\PYZcb{} (1 }\PY{c+cm}{\PYZhy{}}\PY{c+cm}{ cos b t) + a² E(t),   E\PYZsq{} = e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a t\PYZcb{} (1 }\PY{c+cm}{\PYZhy{}}\PY{c+cm}{ cos b t) ≥ 0,}
-\PY{c+cm}{  with Y(0) = E(0) = 0.}
-
-\PY{c+cm}{  We also check the two}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{outcome Fisher}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{information inequality used for the}
-\PY{c+cm}{  explicit measurement, and the positivity of the final lower bound.}
-
-\PY{c+cm}{  Not formalised (checked by hand and numerically in the paper): the Lindblad}
-\PY{c+cm}{  solution, the quantum Fisher information as a supremum over measurements.}
-\PY{c+cm}{\PYZhy{}/}
-\PY{k+kn}{import}\PY{+w}{ }\PY{n}{Mathlib}\PY{n+nb+bp}{.}\PY{n}{Analysis}\PY{n+nb+bp}{.}\PY{n}{SpecialFunctions}\PY{n+nb+bp}{.}\PY{n}{Trigonometric}\PY{n+nb+bp}{.}\PY{n}{Deriv}
-\PY{k+kn}{import}\PY{+w}{ }\PY{n}{Mathlib}\PY{n+nb+bp}{.}\PY{n}{Analysis}\PY{n+nb+bp}{.}\PY{n}{SpecialFunctions}\PY{n+nb+bp}{.}\PY{n}{Trigonometric}\PY{n+nb+bp}{.}\PY{n}{Basic}
-\PY{k+kn}{import}\PY{+w}{ }\PY{n}{Mathlib}\PY{n+nb+bp}{.}\PY{n}{Analysis}\PY{n+nb+bp}{.}\PY{n}{SpecialFunctions}\PY{n+nb+bp}{.}\PY{n}{ExpDeriv}
-\PY{k+kn}{import}\PY{+w}{ }\PY{n}{Mathlib}\PY{n+nb+bp}{.}\PY{n}{Analysis}\PY{n+nb+bp}{.}\PY{n}{Calculus}\PY{n+nb+bp}{.}\PY{n}{Deriv}\PY{n+nb+bp}{.}\PY{n}{MeanValue}
-
-\PY{k+kn}{open}\PY{+w}{ }\PY{n}{Real}\PY{+w}{ }\PY{n}{Set}
-
-\PY{k+kn}{noncomputable}\PY{+w}{ }\PY{k+kn}{section}
-
-\PY{k+kn}{namespace}\PY{+w}{ }\PY{n}{QFINoise}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Closed forms }\PY{c+cm}{\PYZhy{}/}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `Re K` in closed form. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}
-\PY{+w}{    }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}
-\PY{+w}{        }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ Its first derivative in `t`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{R1}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `u(t) = 1 }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ cos (b t) ≥ 0`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `Y(t) = b² R(t) }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ e\PYZca{}\PYZob{}}\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{a t\PYZcb{} u(t)`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{Y}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `Y\PYZsq{}(t)`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{Y1}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{R1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `E(t) = ∫₀ᵗ e\PYZca{}\PYZob{}}\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{a s\PYZcb{} (1 }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ cos b s) ds`, defined through `Y\PYZsq{}`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{def}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{o}{(}\PY{n}{Y1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Elementary derivatives }\PY{c+cm}{\PYZhy{}/}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}lin}\PY{+w}{ }\PY{o}{(}\PY{n}{c}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{c}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{+w}{ }\PY{n}{c}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{simpa}\PY{+w}{ }\PY{k+kn}{using}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}id\PYZsq{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{n}{c}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}expneg}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{n}{a}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}lin}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{neg}\PY{n+nb+bp}{.}\PY{n}{exp}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}cosb}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}lin}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{cos}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}sinb}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{  }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}lin}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sin}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} `R` solves `y\PYZsq{}\PYZsq{} = e\PYZca{}\PYZob{}}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{a t\PYZcb{} cos (b t)`, `y(0) = y\PYZsq{}(0) = 0` }\PY{c+cm}{\PYZhy{}/}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{R\PYZus{}zero}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{o}{[}\PY{n}{R}\PY{o}{]}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{R1\PYZus{}zero}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{R1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{o}{[}\PY{n}{R1}\PY{o}{]}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}R}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{R1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}lin}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{div\PYZus{}const}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub}
-\PY{+w}{      }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expneg}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{mul}
-\PY{+w}{        }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}cosb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{add}
-\PY{+w}{          }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}sinb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub\PYZus{}const}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{div\PYZus{}const}
-\PY{+w}{            }\PY{o}{(}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}
-\PY{+w}{  }\PY{n}{refine}\PY{+w}{ }\PY{n}{h}\PY{n+nb+bp}{.}\PY{n}{congr\PYZus{}deriv}\PY{+w}{ }\PY{n+nb+bp}{?}\PY{n+nb+bp}{\PYZus{}}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{n}{only}\PY{+w}{ }\PY{o}{[}\PY{n}{Pi}\PY{n+nb+bp}{.}\PY{n}{add\PYZus{}apply}\PY{o}{]}
-\PY{+w}{  }\PY{n}{unfold}\PY{+w}{ }\PY{n}{R1}
-\PY{+w}{  }\PY{n}{field\PYZus{}simp}
-\PY{+w}{  }\PY{n}{ring}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}R1}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{n}{R1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expneg}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{mul}
-\PY{+w}{      }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}cosb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}sinb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}sub}
-\PY{+w}{        }\PY{n}{a}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{div\PYZus{}const}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}
-\PY{+w}{  }\PY{n}{refine}\PY{+w}{ }\PY{n}{h}\PY{n+nb+bp}{.}\PY{n}{congr\PYZus{}deriv}\PY{+w}{ }\PY{n+nb+bp}{?}\PY{n+nb+bp}{\PYZus{}}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{n}{only}\PY{+w}{ }\PY{o}{[}\PY{n}{Pi}\PY{n+nb+bp}{.}\PY{n}{sub\PYZus{}apply}\PY{o}{]}
-\PY{+w}{  }\PY{n}{field\PYZus{}simp}
-\PY{+w}{  }\PY{n}{ring}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Derivatives of `Y` and `E` }\PY{c+cm}{\PYZhy{}/}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}expu}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{s}\PY{o}{)}
-\PY{+w}{      }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hu}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{n}{refine}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}cosb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}sub}\PY{+w}{ }\PY{l+m+mi}{1}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{congr\PYZus{}deriv}\PY{+w}{ }\PY{n+nb+bp}{?}\PY{n+nb+bp}{\PYZus{}}
-\PY{+w}{    }\PY{n}{ring}
-\PY{+w}{  }\PY{n}{exact}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expneg}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{mul}\PY{+w}{ }\PY{n}{hu}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}Y}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Y1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expu}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}
-\PY{+w}{  }\PY{n}{refine}\PY{+w}{ }\PY{n}{h}\PY{n+nb+bp}{.}\PY{n}{congr\PYZus{}deriv}\PY{+w}{ }\PY{n+nb+bp}{?}\PY{n+nb+bp}{\PYZus{}}
-\PY{+w}{  }\PY{n}{unfold}\PY{+w}{ }\PY{n}{Y1}
-\PY{+w}{  }\PY{n}{ring}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{hasDerivAt\PYZus{}E}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hbs}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{HasDerivAt}\PY{+w}{ }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{s}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{sin}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{s}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}sinb}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{n}{b}
-\PY{+w}{  }\PY{c+c1}{\PYZhy{}\PYZhy{} derivative of `Y1`, assembled term by term}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hY1}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}R1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub}
-\PY{+w}{    }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expneg}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{mul}\PY{+w}{ }\PY{n}{hbs}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{sub}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expu}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{o}{)}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{o}{(}\PY{n}{hY1}\PY{n+nb+bp}{.}\PY{n}{sub}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}expu}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{const\PYZus{}mul}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{div\PYZus{}const}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}
-\PY{+w}{  }\PY{n}{refine}\PY{+w}{ }\PY{n}{h}\PY{n+nb+bp}{.}\PY{n}{congr\PYZus{}deriv}\PY{+w}{ }\PY{n+nb+bp}{?}\PY{n+nb+bp}{\PYZus{}}
-\PY{+w}{  }\PY{n}{field\PYZus{}simp}
-\PY{+w}{  }\PY{n}{ring}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{Y\PYZus{}zero}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{o}{[}\PY{n}{Y}\PY{o}{,}\PY{+w}{ }\PY{n}{R\PYZus{}zero}\PY{o}{,}\PY{+w}{ }\PY{n}{u}\PY{o}{]}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{E\PYZus{}zero}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{simp}\PY{+w}{ }\PY{o}{[}\PY{n}{E}\PY{o}{,}\PY{+w}{ }\PY{n}{Y1}\PY{o}{,}\PY{+w}{ }\PY{n}{R1\PYZus{}zero}\PY{o}{,}\PY{+w}{ }\PY{n}{u}\PY{o}{]}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{Y1\PYZus{}eq}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{Y1}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{unfold}\PY{+w}{ }\PY{n}{E}
-\PY{+w}{  }\PY{n}{field\PYZus{}simp}
-\PY{+w}{  }\PY{n}{ring}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Sign facts }\PY{c+cm}{\PYZhy{}/}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{u\PYZus{}nonneg}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{unfold}\PY{+w}{ }\PY{n}{u}
-\PY{+w}{  }\PY{n}{linarith}\PY{+w}{ }\PY{o}{[}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos\PYZus{}le\PYZus{}one}\PY{+w}{ }\PY{o}{(}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{]}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `1 }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ cos (b x) \PYZgt{} 0` when `0 \PYZlt{} |b| x \PYZlt{} π`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{u\PYZus{}pos}\PY{+w}{ }\PY{o}{\PYZob{}}\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{\PYZcb{}}\PY{+w}{ }\PY{o}{(}\PY{n}{hb}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hx}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hxπ}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{π}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hbpos}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{abs\PYZus{}pos}\PY{n+nb+bp}{.}\PY{n}{mpr}\PY{+w}{ }\PY{n}{hb}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{habs}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{abs\PYZus{}mul}\PY{o}{,}\PY{+w}{ }\PY{n}{abs\PYZus{}of\PYZus{}pos}\PY{+w}{ }\PY{n}{hx}\PY{o}{]}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hlt}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{π}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{o}{(}\PY{n}{lt\PYZus{}div\PYZus{}iff₀}\PY{+w}{ }\PY{n}{hbpos}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{mp}\PY{+w}{ }\PY{n}{hxπ}
-\PY{+w}{    }\PY{n}{linarith}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hpos}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{habs}\PY{o}{]}\PY{n+nb+bp}{;}\PY{+w}{ }\PY{n}{positivity}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hcos}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{strictAntiOn\PYZus{}cos}\PY{+w}{ }\PY{n+nb+bp}{⟨}\PY{n}{le\PYZus{}rfl}\PY{o}{,}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{pi\PYZus{}pos}\PY{n+nb+bp}{.}\PY{n}{le}\PY{n+nb+bp}{⟩}\PY{+w}{ }\PY{n+nb+bp}{⟨}\PY{n}{hpos}\PY{n+nb+bp}{.}\PY{n}{le}\PY{o}{,}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{habs}\PY{o}{]}\PY{n+nb+bp}{;}\PY{+w}{ }\PY{n}{exact}\PY{+w}{ }\PY{n}{hlt}\PY{n+nb+bp}{.}\PY{n}{le}\PY{n+nb+bp}{⟩}\PY{+w}{ }\PY{n}{hpos}
-\PY{+w}{  }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos\PYZus{}abs}\PY{o}{,}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{cos\PYZus{}zero}\PY{o}{]}\PY{+w}{ }\PY{k}{at}\PY{+w}{ }\PY{n}{hcos}
-\PY{+w}{  }\PY{n}{unfold}\PY{+w}{ }\PY{n}{u}
-\PY{+w}{  }\PY{n}{linarith}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{E\PYZus{}monotone}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{Monotone}\PY{+w}{ }\PY{o}{(}\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{apply}\PY{+w}{ }\PY{n}{monotone\PYZus{}of\PYZus{}deriv\PYZus{}nonneg}
-\PY{+w}{  }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{n}{exact}\PY{+w}{ }\PY{k}{fun}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{differentiableAt}
-\PY{+w}{  }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{n}{intro}\PY{+w}{ }\PY{n}{x}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{deriv}\PY{o}{]}
-\PY{+w}{    }\PY{n}{exact}\PY{+w}{ }\PY{n}{mul\PYZus{}nonneg}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp\PYZus{}pos}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{le}\PY{+w}{ }\PY{o}{(}\PY{n}{u\PYZus{}nonneg}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{o}{)}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{E\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hb}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ht}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{positivity}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hbpos}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{abs\PYZus{}pos}\PY{n+nb+bp}{.}\PY{n}{mpr}\PY{+w}{ }\PY{n}{hb}
-\PY{+w}{  }\PY{n}{set}\PY{+w}{ }\PY{n}{δ}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{min}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{(}\PY{n}{π}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{o}{)}\PY{+w}{ }\PY{k}{with}\PY{+w}{ }\PY{n}{hδdef}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hδ}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{δ}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{lt\PYZus{}min}\PY{+w}{ }\PY{n}{ht}\PY{+w}{ }\PY{o}{(}\PY{n}{div\PYZus{}pos}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{pi\PYZus{}pos}\PY{+w}{ }\PY{n}{hbpos}\PY{o}{)}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hcont}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ContinuousOn}\PY{+w}{ }\PY{o}{(}\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Icc}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n}{δ}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{continuousAt}\PY{n+nb+bp}{.}\PY{n}{continuousWithinAt}\PY{o}{)}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hstrict}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{StrictMonoOn}\PY{+w}{ }\PY{o}{(}\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Icc}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n}{δ}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{n}{apply}\PY{+w}{ }\PY{n}{strictMonoOn\PYZus{}of\PYZus{}deriv\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{convex\PYZus{}Icc}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n}{δ}\PY{o}{)}\PY{+w}{ }\PY{n}{hcont}
-\PY{+w}{    }\PY{n}{intro}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{interior\PYZus{}Icc}\PY{o}{]}\PY{+w}{ }\PY{k}{at}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{deriv}\PY{o}{]}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hxπ}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{π}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{b}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{lt\PYZus{}of\PYZus{}lt\PYZus{}of\PYZus{}le}\PY{+w}{ }\PY{n}{hx}\PY{n+nb+bp}{.}\PY{l+m}{2}\PY{+w}{ }\PY{o}{(}\PY{n}{min\PYZus{}le\PYZus{}right}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{o}{)}
-\PY{+w}{    }\PY{n}{exact}\PY{+w}{ }\PY{n}{mul\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp\PYZus{}pos}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{u\PYZus{}pos}\PY{+w}{ }\PY{n}{hb}\PY{+w}{ }\PY{n}{hx}\PY{n+nb+bp}{.}\PY{l+m}{1}\PY{+w}{ }\PY{n}{hxπ}\PY{o}{)}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h1}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{δ}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{n}{hstrict}\PY{+w}{ }\PY{n+nb+bp}{⟨}\PY{n}{le\PYZus{}rfl}\PY{o}{,}\PY{+w}{ }\PY{n}{hδ}\PY{n+nb+bp}{.}\PY{n}{le}\PY{n+nb+bp}{⟩}\PY{+w}{ }\PY{n+nb+bp}{⟨}\PY{n}{hδ}\PY{n+nb+bp}{.}\PY{n}{le}\PY{o}{,}\PY{+w}{ }\PY{n}{le\PYZus{}rfl}\PY{n+nb+bp}{⟩}\PY{+w}{ }\PY{n}{hδ}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h2}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{δ}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{n}{E}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{E\PYZus{}monotone}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hm}\PY{+w}{ }\PY{o}{(}\PY{n}{min\PYZus{}le\PYZus{}left}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{o}{)}
-\PY{+w}{  }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{E\PYZus{}zero}\PY{o}{]}\PY{+w}{ }\PY{k}{at}\PY{+w}{ }\PY{n}{h1}
-\PY{+w}{  }\PY{n}{linarith}
-
-\PY{k+kn}{lemma}\PY{+w}{ }\PY{n}{Y\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hb}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ht}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hm}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{positivity}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hcont}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ContinuousOn}\PY{+w}{ }\PY{o}{(}\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Ici}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{o}{(}\PY{k}{fun}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{+w}{ }\PY{n+nb+bp}{=\PYZgt{}}\PY{+w}{ }\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{continuousAt}\PY{n+nb+bp}{.}\PY{n}{continuousWithinAt}\PY{o}{)}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hstrict}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{StrictMonoOn}\PY{+w}{ }\PY{o}{(}\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{Ici}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{n}{apply}\PY{+w}{ }\PY{n}{strictMonoOn\PYZus{}of\PYZus{}deriv\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{convex\PYZus{}Ici}\PY{+w}{ }\PY{l+m+mi}{0}\PY{o}{)}\PY{+w}{ }\PY{n}{hcont}
-\PY{+w}{    }\PY{n}{intro}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{interior\PYZus{}Ici}\PY{o}{]}\PY{+w}{ }\PY{k}{at}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{o}{(}\PY{n}{hasDerivAt\PYZus{}Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{hm}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{deriv}\PY{o}{,}\PY{+w}{ }\PY{n}{Y1\PYZus{}eq}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}\PY{o}{]}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hE}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{E\PYZus{}pos}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{ha}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}\PY{+w}{ }\PY{n}{hb}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hu}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{u\PYZus{}nonneg}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{x}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{he}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{o}{)}
-\PY{+w}{    }\PY{n}{positivity}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{hstrict}\PY{+w}{ }\PY{n}{self\PYZus{}mem\PYZus{}Ici}\PY{+w}{ }\PY{o}{(}\PY{n}{le\PYZus{}of\PYZus{}lt}\PY{+w}{ }\PY{n}{ht}\PY{o}{)}\PY{+w}{ }\PY{n}{ht}
-\PY{+w}{  }\PY{n}{rwa}\PY{+w}{ }\PY{o}{[}\PY{n}{Y\PYZus{}zero}\PY{o}{]}\PY{+w}{ }\PY{k}{at}\PY{+w}{ }\PY{n}{this}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Key lemma: `Re K \PYZgt{} 0` }\PY{c+cm}{\PYZhy{}/}
-
-\PY{k+kn}{theorem}\PY{+w}{ }\PY{n}{R\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ht}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{by\PYZus{}cases}\PY{+w}{ }\PY{n}{hb}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{l+m+mi}{0}
-\PY{+w}{  }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{n}{subst}\PY{+w}{ }\PY{n}{hb}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hx}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{      }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{add\PYZus{}one\PYZus{}lt\PYZus{}exp}\PY{+w}{ }\PY{o}{(}\PY{n}{neg\PYZus{}ne\PYZus{}zero}\PY{n+nb+bp}{.}\PY{n}{mpr}\PY{+w}{ }\PY{o}{(}\PY{n}{mul\PYZus{}pos}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{ht}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}\PY{o}{)}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hR}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{      }\PY{n}{unfold}\PY{+w}{ }\PY{n}{R}
-\PY{+w}{      }\PY{k}{have}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{≠}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{ha}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}
-\PY{+w}{      }\PY{n}{simp}
-\PY{+w}{      }\PY{n}{field\PYZus{}simp}
-\PY{+w}{      }\PY{n}{ring}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{hR}\PY{o}{]}
-\PY{+w}{    }\PY{n}{apply}\PY{+w}{ }\PY{n}{div\PYZus{}pos}
-\PY{+w}{    }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{n}{linarith}
-\PY{+w}{    }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{n}{positivity}
-\PY{+w}{  }\PY{n+nb+bp}{·}\PY{+w}{ }\PY{k}{have}\PY{+w}{ }\PY{n}{hY}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{Y\PYZus{}pos}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{hb}\PY{+w}{ }\PY{n}{ht}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hu}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{u\PYZus{}nonneg}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{he}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{key}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{      }\PY{k}{have}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{n}{Y}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{u}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{        }\PY{n}{unfold}\PY{+w}{ }\PY{n}{Y}\PY{n+nb+bp}{;}\PY{+w}{ }\PY{n}{ring}
-\PY{+w}{      }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{this}\PY{o}{]}
-\PY{+w}{      }\PY{n}{positivity}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hb2}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{positivity}
-\PY{+w}{    }\PY{n}{by\PYZus{}contra}\PY{+w}{ }\PY{n}{hR}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{n}{hR\PYZsq{}}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{not\PYZus{}lt}\PY{n+nb+bp}{.}\PY{n}{mp}\PY{+w}{ }\PY{n}{hR}
-\PY{+w}{    }\PY{n}{linarith}\PY{+w}{ }\PY{o}{[}\PY{n}{mul\PYZus{}nonpos\PYZus{}iff}\PY{n+nb+bp}{.}\PY{n}{mpr}\PY{+w}{ }\PY{o}{(}\PY{n}{Or}\PY{n+nb+bp}{.}\PY{n}{inl}\PY{+w}{ }\PY{n+nb+bp}{⟨}\PY{n}{hb2}\PY{n+nb+bp}{.}\PY{n}{le}\PY{o}{,}\PY{+w}{ }\PY{n}{hR\PYZsq{}}\PY{n+nb+bp}{⟩}\PY{o}{)}\PY{o}{]}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Fisher}\PY{c+cm}{\PYZhy{}}\PY{c+cm}{information inequalities }\PY{c+cm}{\PYZhy{}/}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ Two}\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{outcome Fisher information with `p± = (w ± x)}\PY{l+s+sd}{/}\PY{l+s+sd}{2`, `∂p± = ± d}\PY{l+s+sd}{/}\PY{l+s+sd}{2`}
-\PY{l+s+sd}{    is at least `d² }\PY{l+s+sd}{/}\PY{l+s+sd}{ w`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{theorem}\PY{+w}{ }\PY{n}{fisher\PYZus{}two\PYZus{}outcome}\PY{+w}{ }\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hw}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{w}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{hx}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{x}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{w}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h1}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{linarith}\PY{+w}{ }\PY{o}{[}\PY{n}{neg\PYZus{}abs\PYZus{}le}\PY{+w}{ }\PY{n}{x}\PY{o}{]}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h2}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{linarith}\PY{+w}{ }\PY{o}{[}\PY{n}{le\PYZus{}abs\PYZus{}self}\PY{+w}{ }\PY{n}{x}\PY{o}{]}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hw\PYZsq{}}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{hw}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h1\PYZsq{}}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{h1}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h2\PYZsq{}}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{h2}\PY{n+nb+bp}{.}\PY{n}{ne\PYZsq{}}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{key}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{n}{w}
-\PY{+w}{      }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{n}{field\PYZus{}simp}
-\PY{+w}{    }\PY{n}{ring}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{w}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}
-\PY{+w}{    }\PY{n}{div\PYZus{}nonneg}\PY{+w}{ }\PY{o}{(}\PY{n}{mul\PYZus{}nonneg}\PY{+w}{ }\PY{o}{(}\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{d}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{mul\PYZus{}pos}\PY{+w}{ }\PY{n}{hw}\PY{+w}{ }\PY{o}{(}\PY{n}{mul\PYZus{}pos}\PY{+w}{ }\PY{n}{h1}\PY{+w}{ }\PY{n}{h2}\PY{o}{)}\PY{o}{)}\PY{n+nb+bp}{.}\PY{n}{le}
-\PY{+w}{  }\PY{n}{linarith}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ `|∂θ v|² = Γ² |K|² ≥ Γ² (Re K)²`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{theorem}\PY{+w}{ }\PY{n}{modsq\PYZus{}ge\PYZus{}re\PYZus{}sq}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{Kre}\PY{+w}{ }\PY{n}{Kim}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{Kre}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{Kre}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{Kim}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{n}{nlinarith}\PY{+w}{ }\PY{o}{[}\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{a}\PY{o}{,}\PY{+w}{ }\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{Kim}\PY{o}{,}\PY{+w}{ }\PY{n}{mul\PYZus{}nonneg}\PY{+w}{ }\PY{o}{(}\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{sq\PYZus{}nonneg}\PY{+w}{ }\PY{n}{Kim}\PY{o}{)}\PY{o}{]}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ The final bound `Γ² (Re K)² }\PY{l+s+sd}{/}\PY{l+s+sd}{ (1 }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ e\PYZca{}\PYZob{}}\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{Γ t\PYZcb{})` is strictly positive. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{theorem}\PY{+w}{ }\PY{n}{final\PYZus{}bound\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ht}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hR}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{R\PYZus{}pos}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{ht}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hexp}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{k}{have}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp\PYZus{}lt\PYZus{}exp}\PY{n+nb+bp}{.}\PY{n}{mpr}\PY{+w}{ }\PY{o}{(}\PY{k}{show}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{nlinarith}\PY{+w}{ }\PY{o}{[}\PY{n}{mul\PYZus{}pos}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{ht}\PY{o}{]}\PY{o}{)}
-\PY{+w}{    }\PY{n}{simpa}\PY{+w}{ }\PY{k+kn}{using}\PY{+w}{ }\PY{n}{this}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hw}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}\PY{+w}{ }\PY{n}{linarith}
-\PY{+w}{  }\PY{n}{exact}\PY{+w}{ }\PY{n}{div\PYZus{}pos}\PY{+w}{ }\PY{o}{(}\PY{k}{by}\PY{+w}{ }\PY{n}{positivity}\PY{o}{)}\PY{+w}{ }\PY{n}{hw}
-
-\PY{l+s+sd}{/\PYZhy{}\PYZhy{}}\PY{l+s+sd}{ **Main chain.** For the explicit measurement `\PYZob{}|g⟩, |n₊⟩, |n₋⟩\PYZcb{}` the classical}
-\PY{l+s+sd}{    Fisher information is `(d}\PY{l+s+sd}{/}\PY{l+s+sd}{2)²}\PY{l+s+sd}{/}\PY{l+s+sd}{p₊ + (d}\PY{l+s+sd}{/}\PY{l+s+sd}{2)²}\PY{l+s+sd}{/}\PY{l+s+sd}{p₋` with `p± = (w ± x)}\PY{l+s+sd}{/}\PY{l+s+sd}{2`, where}
-\PY{l+s+sd}{    `w = 1 }\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{ e\PYZca{}\PYZob{}}\PY{l+s+sd}{\PYZhy{}}\PY{l+s+sd}{Γ t\PYZcb{}`, `x = Re(e\PYZca{}\PYZob{}iα\PYZcb{} v)` and `d = |∂θ v|`, `d² = Γ²((Re K)² + (Im K)²)`.}
-\PY{l+s+sd}{    It is strictly positive, while every measurement has zero Fisher information at `Γ = 0`. }\PY{l+s+sd}{\PYZhy{}/}
-\PY{k+kn}{theorem}\PY{+w}{ }\PY{n}{cfi\PYZus{}strictly\PYZus{}positive}\PY{+w}{ }\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n}{Kim}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{ℝ}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ha}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{a}\PY{o}{)}\PY{+w}{ }\PY{o}{(}\PY{n}{ht}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{n}{t}\PY{o}{)}
-\PY{+w}{    }\PY{o}{(}\PY{n}{hx}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n+nb+bp}{|}\PY{n}{x}\PY{n+nb+bp}{|}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}
-\PY{+w}{    }\PY{o}{(}\PY{n}{hd}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{=}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{Kim}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:}
-\PY{+w}{    }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}
-\PY{+w}{        }\PY{n+nb+bp}{+}\PY{+w}{ }\PY{o}{(}\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{o}{(}\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{l+m+mi}{2}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{hw}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{l+m+mi}{0}\PY{+w}{ }\PY{n+nb+bp}{\PYZlt{}}\PY{+w}{ }\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{lt\PYZus{}of\PYZus{}le\PYZus{}of\PYZus{}lt}\PY{+w}{ }\PY{o}{(}\PY{n}{abs\PYZus{}nonneg}\PY{+w}{ }\PY{n}{x}\PY{o}{)}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h1}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{fisher\PYZus{}two\PYZus{}outcome}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{n}{x}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n}{hw}\PY{+w}{ }\PY{n}{hx}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h2}\PY{+w}{ }\PY{o}{:}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{o}{(}\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}
-\PY{+w}{      }\PY{n+nb+bp}{≤}\PY{+w}{ }\PY{n}{d}\PY{+w}{ }\PY{n+nb+bp}{\PYZca{}}\PY{+w}{ }\PY{l+m+mi}{2}\PY{+w}{ }\PY{n+nb+bp}{/}\PY{+w}{ }\PY{o}{(}\PY{l+m+mi}{1}\PY{+w}{ }\PY{n+nb+bp}{\PYZhy{}}\PY{+w}{ }\PY{n}{Real}\PY{n+nb+bp}{.}\PY{n}{exp}\PY{+w}{ }\PY{o}{(}\PY{n+nb+bp}{\PYZhy{}}\PY{o}{(}\PY{n}{a}\PY{+w}{ }\PY{n+nb+bp}{*}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{o}{)}\PY{o}{)}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{k}{by}
-\PY{+w}{    }\PY{n}{apply}\PY{+w}{ }\PY{n}{div\PYZus{}le\PYZus{}div\PYZus{}of\PYZus{}nonneg\PYZus{}right}\PY{+w}{ }\PY{n+nb+bp}{\PYZus{}}\PY{+w}{ }\PY{n}{hw}\PY{n+nb+bp}{.}\PY{n}{le}
-\PY{+w}{    }\PY{n}{rw}\PY{+w}{ }\PY{o}{[}\PY{n}{hd}\PY{o}{]}
-\PY{+w}{    }\PY{n}{exact}\PY{+w}{ }\PY{n}{modsq\PYZus{}ge\PYZus{}re\PYZus{}sq}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{o}{(}\PY{n}{R}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{o}{)}\PY{+w}{ }\PY{n}{Kim}
-\PY{+w}{  }\PY{k}{have}\PY{+w}{ }\PY{n}{h3}\PY{+w}{ }\PY{o}{:=}\PY{+w}{ }\PY{n}{final\PYZus{}bound\PYZus{}pos}\PY{+w}{ }\PY{n}{a}\PY{+w}{ }\PY{n}{b}\PY{+w}{ }\PY{n}{t}\PY{+w}{ }\PY{n}{ha}\PY{+w}{ }\PY{n}{ht}
-\PY{+w}{  }\PY{n}{linarith}
-
-\PY{k+kn}{end}\PY{+w}{ }\PY{n}{QFINoise}
-
-\PY{c}{/\PYZhy{}}\PY{c+cm}{! \PYZsh{}\PYZsh{}\PYZsh{} Axiom audit: no `sorryAx`, only Lean\PYZsq{}s three standard axioms. }\PY{c+cm}{\PYZhy{}/}
-\PY{n+nb+bp}{\PYZsh{}}\PY{n}{print}\PY{+w}{ }\PY{n}{axioms}\PY{+w}{ }\PY{n}{QFINoise}\PY{n+nb+bp}{.}\PY{n}{R\PYZus{}pos}
-\PY{n+nb+bp}{\PYZsh{}}\PY{n}{print}\PY{+w}{ }\PY{n}{axioms}\PY{+w}{ }\PY{n}{QFINoise}\PY{n+nb+bp}{.}\PY{n}{fisher\PYZus{}two\PYZus{}outcome}
-\PY{n+nb+bp}{\PYZsh{}}\PY{n}{print}\PY{+w}{ }\PY{n}{axioms}\PY{+w}{ }\PY{n}{QFINoise}\PY{n+nb+bp}{.}\PY{n}{cfi\PYZus{}strictly\PYZus{}positive}
-\end{Verbatim}
-\end{multicols}}
-\begin{multicols}{2}\footnotesize
-
-\section{Lean compiler output}\label{app:compiler}
-
-\noindent\textbf{Final compilation} (\texttt{check.sh}; also \sitelink{log}{online}):
-% ---- inlined from logs/lean_output.txt
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
-$ lean --version
-Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Mathlib: v4.35.0 @ 56a0058
-$ lake env lean QFINoise/Basic.lean
-'QFINoise.R_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QFINoise.fisher_two_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QFINoise.cfi_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit code: 0   elapsed: 208 s
-\end{Verbatim}
-
-\noindent The elapsed time is wall-clock time on a 2-core machine, including loading Mathlib.
-
-\medskip
-\noindent\textbf{First compilation, and the fixes.} Line numbers refer to the file as it was before
-the fixes.
-\end{multicols}
-% ---- inlined from logs/first_compile_errors.txt
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm]
-First compilation of QFINoise/Basic.lean (Lean 4.35.0, Mathlib v4.35.0 @ 56a00585), before fixes.
-Command: cd mathlib4 && lake env lean QFINoise/Basic.lean        exit code: 1
-
-line  message                                                       cause -> fix
-----  ------------------------------------------------------------  --------------------------------------------------------------
- 86   error: unsolved goals (ring failed) in hasDerivAt_R           HasDerivAt.add now yields a Pi-sum (f + g) applied to t
-                                                                    -> simp only [Pi.add_apply] before field_simp; ring
- 99   error: unsolved goals (ring failed) in hasDerivAt_R1          same, with a Pi-difference -> simp only [Pi.sub_apply]
-164   error: Unknown constant `Real.strictAntiOn_cos`               lives in Trigonometric.Basic, not imported
-                                                                    -> import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-170   error: Unknown identifier `monotone_of_deriv_nonneg`          moved to Mathlib.Analysis.Calculus.Deriv.MeanValue -> import it
-171   error: No goals to be solved                                  consequence of the line-170 error
-179   error: Unknown identifier `π`                                 Real.pi needs Trigonometric.Basic -> same import as line 164
-180   error: Unknown constant `Real.pi_pos`                         same
-184   error: Unknown identifier `strictMonoOn_of_deriv_pos`         Deriv.MeanValue import (as line 170)
-185   error: No goals to be solved                                  consequence
-201   error: Unknown identifier `strictMonoOn_of_deriv_pos`         Deriv.MeanValue import
-202   error: No goals to be solved                                  consequence
-209   error: Unknown identifier `left_mem_Ici`                      renamed -> self_mem_Ici
-239   warning: `push_neg` has been deprecated                       replaced by `not_lt.mp`
-
-Second compilation: exit code 0, 4 linter warnings (unused simp arguments) -> removed.
-Third compilation: exit code 0, no errors, no warnings (see lean_output.txt).
-No mathematical statement was changed by any fix; all fixes are imports, names, or tactic plumbing.
-\end{Verbatim}
-\begin{multicols}{2}\footnotesize
-
-\noindent\textbf{Mutation tests.} Each mutant is a copy of the file with one deliberate mistake. Lean
-must reject every one; if it accepted one, the checker would not be seeing that statement.
-\begin{itemize}\itemsep0pt
-\item \texttt{M1\_wrong\_R1}: in \texttt{R1}, $a\cos bt$ is replaced by $2a\cos bt$, so
-\texttt{hasDerivAt\_R} becomes false.
-\item \texttt{M2\_fisher\_too\_strong}: \cref{lem:fisher} with an extra factor~2 on the left, false
-at $x=0$.
-\item \texttt{M3\_R\_pos\_a\_nonneg}: \texttt{R\_pos} with $a\ge0$ instead of $a>0$, false at
-$a=0$, $bt=2\pi$.
-\end{itemize}
-\end{multicols}
-% ---- inlined from logs/mutation_output.txt
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm]
-M1_wrong_R1: exit 1, 3 error line(s); first: M1_wrong_R1.lean:84:42: error: unsolved goals
-M2_fisher_too_strong: exit 1, 2 error line(s); first: M2_fisher_too_strong.lean:263:2: error: linarith failed to find a contradiction
-M3_R_pos_a_nonneg: exit 1, 3 error line(s); first: M3_R_pos_a_nonneg.lean:222:52: error: Application type mismatch: The argument
-\end{Verbatim}
-\begin{multicols}{2}\footnotesize
-
-\section{Lemma-level test suite}\label{app:tests}
-
-\noindent Produced by \attach{test_lean_lemmas.py}{lemma-level test suite (Python)} (deterministic seed). The
-suite transcribes each Lean \texttt{def} verbatim and checks two things. \emph{[exact]}: every goal
-that Lean closes with \texttt{field\_simp}/\texttt{ring} is evaluated as a rational function of
-independent atoms ($a,b,e^{-at},\cos bt,\sin bt,\dots$) at 200 random rational points, with exact
-arithmetic, so LHS$-$RHS must be exactly $0$. \emph{[numeric]}: every \texttt{HasDerivAt} is checked
-by the complex-step method, and the initial values, the sign lemmas and the inequalities are checked
-on random samples and edge cases. Whether Lean's tactics close each goal is settled by compilation
-(\cref{app:compiler}); the tests check the statements independently of Lean.
-
-For \texttt{hasDerivAt\_E} the error is measured against the size of the terms that cancel inside
-\texttt{E}: \texttt{E}$\,=(Y'-2ae^{-at}u)/a^2$ subtracts quantities of order $b^2e^{-at}/a^2$, so
-double precision cannot do better than $\varepsilon\,b^2e^{-at}/a^2$. The raw relative error is
-also printed.
-
-% ---- inlined from logs/test_output.txt
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
-QFINoise test suite  |  mirrors lean/QFINoise/Basic.lean
-python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
-
-== [exact] goals closed by field_simp / ring ==
-  PASS  [exact  ] hasDerivAt_R (goal)        LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] hasDerivAt_R1 (goal)       LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] hasDerivAt_expu (goal)     LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] hasDerivAt_Y (goal)        LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] hasDerivAt_E (goal)        LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] Y1_eq                      LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] R_pos (b = 0 identity)     LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] R_pos (b != 0 identity)    LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] fisher_two_outcome (key)   LHS-RHS = 0 exactly at 200 random rational points
-  PASS  [exact  ] R_zero/R1_zero/Y_zero/E_zero LHS-RHS = 0 exactly at 200 random rational points
-
-== [numeric] derivatives (complex step) ==
-  PASS  [numeric] hasDerivAt_lin             max rel. error 1.41e-16 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_expneg          max rel. error 2.50e-16 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_cosb            max rel. error 2.59e-16 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_sinb            max rel. error 2.72e-16 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_R               max rel. error 2.95e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_R1              max rel. error 1.89e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_expu            max rel. error 2.37e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_Y               max rel. error 2.15e-14 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_E               max rel. error 3.21e-16 over 400 random (a,b,t) (raw rel. error 2.8e-11; cancellation-scaled)
-
-== [numeric] initial values ==
-  PASS  [numeric] R_zero                     max |value at t=0| = 0.0e+00
-  PASS  [numeric] R1_zero                    max |value at t=0| = 0.0e+00
-  PASS  [numeric] Y_zero                     max |value at t=0| = 0.0e+00
-  PASS  [numeric] E_zero                     max |value at t=0| = 0.0e+00
-
-== [numeric] R is Re K (Cauchy repeated-integration formula) ==
-  PASS  [numeric] R = int (t-s)e^{-as}cos(bs) max rel. error vs quadrature 6.0e-12 (300 samples, a in [0.01,30], |b|<=60)
-
-== [numeric] sign lemmas ==
-  PASS  [numeric] u_nonneg                   min u = 3.35e-06 over 2000 samples
-  PASS  [numeric] u_pos                      min u on 0 < |b|x < pi: 2.74e-06
-  PASS  [numeric] E_monotone                 E non-decreasing on 200 random sorted grids (a of both signs)
-  PASS  [numeric] E_pos                      min value 7.659e-07 over 3000 samples
-  PASS  [numeric] Y_pos                      min value 6.127e-05 over 3000 samples
-  PASS  [numeric] R_pos                      min value 4.902e-05 over 3000 samples
-  PASS  [numeric] R_pos (edge cases)         R(0.01,60,5)=2.98e-04; R(0.01,6.28,1)=5.05e-04; R(0.05,12.6,1)=6.25e-04; ...
-
-== [numeric] Fisher-information lemmas ==
-  PASS  [numeric] fisher_two_outcome         min (RHS-LHS)/scale = 1.6e-08 (5000 samples)
-  PASS  [numeric] modsq_ge_re_sq             min gap = 1.03e-08
-  PASS  [numeric] final_bound_pos            min bound 5.970e-09
-  PASS  [numeric] cfi_strictly_positive      min CFI 3.812e-06 (Re K from Lean R, Im K from closed form)
-
-== [integration] Lean bound vs full master-equation QFI ==
-  PASS  [integr.] Theorem 1 chain            min (F_Q - bound)/F_Q = 0.000 over 300 random (Gamma t, theta t); F_Q(0) = 0.0e+00
-
-36/36 passed in 0.5 s
-\end{Verbatim}
+The complete source is reproduced below. It is identical to the source in the replication
+archive; its digest is reported in the availability statement.
+\VerbatimInput[numbers=left,numbersep=5pt,fontsize=\fontsize{8}{10}\selectfont]{records/Basic.lean.txt}
+
+\section{Local Lean compilation and mutation checks}\label{app:compiler}
+The following records were regenerated on the local machine. Mathlib is pinned to
+\sha{56a005855ea17e0b0958f73ec801ae140b0a1679}. The project first passes
+\texttt{lake build}, then the source is checked with warnings treated as errors.
+The elapsed time is specific to this workstation and includes the project build.
+\VerbatimInput[fontsize=\small]{records/lean_output.txt}
+
+Each deliberate mutant must fail with a Lean compiler error. The first changes the
+coefficient in \texttt{R1}; the second doubles the claimed Fisher bound; the third weakens
+strictly positive damping to nonnegative damping. Failure is checked separately from
+infrastructure errors such as a missing imported module.
+\VerbatimInput[fontsize=\small]{records/mutation_output.txt}
+
+\section{Independent lemma checks}\label{app:tests}
+These are finite-sample numerical and rational-identity checks with deterministic seeds.
+They provide independent diagnostics; the universally quantified real statements are
+certified by Lean compilation. Exact rational tests use 200 sampled points and do not
+replace a symbolic proof of an identity.
+\VerbatimInput{records/test_output.txt}
 
 \section{Numerical results and reproduction}\label{app:repro}
+The main numerical script compares the master equation and closed form on the stated grid.
+Its current machine-readable output is:
+\VerbatimInput[fontsize=\small]{records/results.txt}
 
-\noindent\textbf{Output of \texttt{numerics.py}} (\texttt{results.json}), the source of the numbers in
-\cref{sec:numerics}:
-\end{multicols}
-{\setlength{\columnsep}{5mm}\begin{multicols}{3}
-% ---- inlined from logs/results.json
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
-{
-  "grid": {
-    "Gamma_t": [
-      0.001,
-      1000.0,
-      61
-    ],
-    "theta_t": [
-      0,
-      12,
-      49
-    ]
-  },
-  "max_rel_err_master_vs_closed": 1.2111277117928795e-10,
-  "min_FQ_over_grid_Gamma_pos": 7.598967542200637e-06,
-  "FQ_at_Gamma0_all_zero": true,
-  "chain_boxed_le_dv2w_le_FQ_and_boxed_pos": true,
-  "explicit_measurement_cfi_between_dv2w_and_FQ": true,
-  "max_abs_err_ReK_quadrature_closed_ibp": 1.1972517421909856e-10,
-  "min_ReK_times_(1+theta^2)": 0.002001254175738699,
-  "dip_threshold_theta_t_by_q": {
-    "0.1": 1.6774961184710264,
-    "0.3": 1.6769735114648938,
-    "0.5": 1.6768704117275774,
-    "0.7": 1.6768293241038918,
-    "0.9": 1.67682337295264
-  },
-  "dip_example": {
-    "q": 0.5,
-    "theta_t": 5.0,
-    "Gamma_t": 1.0,
-    "FQ_closed": 0.3656236348596197,
-    "FQ_master": 0.3656236348596196,
-    "FQ_Gamma0": 0.5
-  },
-  "FQ_Gamma_t_1e3_theta_t_2": 0.9979980159959037
-}
+Create a Python virtual environment, install the pinned requirements, and run all stages
+from \texttt{qfi-concurrent-noise/}:
+\begin{Verbatim}[fontsize=\small]
+python3 -m venv ../.venv
+../.venv/bin/python -m pip install -r requirements.lock.txt
+../.venv/bin/python scripts/reproduce.py
+# Or rebuild just the manuscript from its standalone source package:
+latexmk -xelatex qfi_concurrent_noise_hal.tex
 \end{Verbatim}
-\end{multicols}}
-\begin{multicols}{2}\footnotesize
+Lean is installed using Elan, with the version in \texttt{lean/lean-toolchain}. The build
+script fetches only the four imported Mathlib modules and their dependencies. It does not
+need all of Mathlib's precompiled artifacts. The complete manifest is included in the
+replication archive.
 
-\noindent\textbf{Reproducing everything} from the repository (\cref{sec:availability};
-also \sitelink{reproduce}{online}):
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
-# numerics and figures (seconds; Python 3, NumPy, SciPy, Matplotlib)
-python3 numerics.py && python3 figures.py
+\section{Claim-by-claim checks}\label{app:claims}
+The slope and root calculations use 80-digit Decimal arithmetic. Root uniqueness and
+sign statements from a sampled grid are explicitly numerical observations; the grid
+does not certify the continuum between its points. All Lean-status checks read the
+newly generated compiler records.
+\VerbatimInput{records/verify_output.txt}
 
-# lemma-level tests (seconds)
-(cd tests && python3 test_lean_lemmas.py)   # run inside tests/: it imports ../numerics.py
-
-# claim-by-claim verification of every number in the paper (seconds)
-python3 verify_claims.py
-
-# Lean (minutes with the Mathlib cache; about 45 min from source on 2 cores)
-cd lean
-lake exe cache get        # prebuilt Mathlib; skip this to build Mathlib from source
-lake build                # success = no errors and no 'declaration uses sorry' warning
-MATHLIB=/path/to/mathlib4 ./check.sh     # or: against an existing Mathlib checkout
-
-# this document (XeLaTeX)
-(cd paper && latexmk -xelatex qfi_concurrent_noise_hal.tex)
-\end{Verbatim}
-
-\section{Claim-by-claim verification}\label{app:claims}
-
-\noindent Produced by \attach{verify_claims.py}{claim-by-claim verification (Python)}, which needs only
-NumPy, SciPy and the Python standard library and runs in a few seconds. Each line names where the claim
-appears and the value measured. The two 80-digit checks of \eqref{eq:slope} and $\varphi^*$ use the
-standard-library \texttt{decimal} module; the Lean lines re-read the logs of \cref{app:compiler,app:tests}.
-% ---- inlined from verify_output.txt
-\begin{Verbatim}[fontsize=\tiny,frame=lines,framesep=1.5mm,breaklines]
-Claim-by-claim verification  |  seed-free, deterministic  |  numpy 2.5.3
-tag = where the claim appears in the paper
-
-PASS [Lem1,(3) ] master-equation QFI = closed form (3), 61x49 grid    max rel. dev. 1.2e-10
-PASS [Thm 1    ] F_Q(Gamma=0) = 0 for all 49 values of theta*t        max 0.0e+00
-PASS [Thm 1    ] bound <= |dv|^2/w <= I_explicit <= F_Q at all points 2989 points
-PASS [Thm 1    ] proven lower bound > 0 at all grid points            min 4.30e-12
-PASS [Sec 7(1) ] smallest grid F_Q (Gamma>0) = 7.6e-6 at (1e-3, 12)   7.599e-06 at Gt=0.001, tt=12
-PASS [Table 1  ] all 12 cells (master / bound) reproduced to 6 dp     12/12
-PASS [Table 1  ] closed form (3) gives the first number in every cell 12/12
-PASS [Lem3,(5) ] quadrature = Remark 1 closed form = RHS of (5)       max abs. dev. 1.2e-10
-PASS [Lem 3    ] min (1+theta^2) Re K = 2.0e-3 > 0                    2.0013e-03
-PASS [Prop 1   ] F_Q/t^2 <= 1 at every grid point (ceiling t^2)       max 0.998002
-PASS [Prop 1   ] F_Q/t^2 -> 1 as Gamma*t -> inf (theta*t = 2)         0.979816 0.997998 0.999800 0.999980 0.999998
-PASS [Prop 1   ] F_Q(1e3, theta*t=2) = 0.997998 (results.json)        0.997998
-PASS [Sec 6    ] F_Q(0) = q t^2 and F_Q(inf) = t^2                    q in {0.1,0.5,0.9}, theta*t in {0.5,2,5}
-PASS [Eq. (6)  ] dF/dGamma(0+) = (1-q) t^3 h(theta t), 80-digit arithm. 35 points, max rel. dev. 9.0e-29
-PASS [Eq. (6)  ] same slope from master-equation finite differences   max rel. dev. 1.7e-05
-PASS [Sec 6    ] h has exactly one zero on [1e-3, 40] (4e6 samples)   sign changes 1; |h| > 2 max|dh| away from root
-PASS [Sec 6    ] phi* = 1.676749 (bisection, 80 digits)               1.67674878895516
-PASS [Sec 6    ] h(0+) = 1/3                                          h(1e-8) = 0.33333333333333
-PASS [Sec 6    ] h > 0 on (0, phi*), h < 0 on (phi*, 40]              on the 4e6-point grid
-PASS [Sec 7(4) ] dip onset in [1.6768, 1.6775], above phi*, q=0.1..0.9 1.6775 1.6770 1.6769 1.6768 1.6768
-PASS [Sec 7(4) ] bisection values equal results.json dip_threshold_theta_t_by_q 5/5
-PASS [Sec 7(4) ] F_Q(q=1/2, 5, 1) = 0.36562 < 0.5 = F_Q(0)            closed 0.36562363, master 0.36562363
-PASS [Sec 8    ] Basic.lean contains no `sorry` (comments excluded)   sha256 10f7ac54d1772620...
-PASS [Sec 8    ] compiler exit 0, no error/warning lines              exit code: 0   elapsed: 208 s
-PASS [Sec 8    ] 3 main results use only propext, Classical.choice, Quot.sound 3 audits
-PASS [App C    ] all 3 mutants rejected by Lean (exit 1)              3/3
-PASS [App D    ] lemma-level test suite: 36/36 passed                 36/36
-PASS [Sec 7    ] results.json values quoted in Section 7              1.2e-10, 1.2e-10, 7.6e-06
-
-28/28 claims verified
-\end{Verbatim}
-
-\end{multicols}
-\end{appendices}
+\section{Stochastic differential equation checks}\label{app:sde}
+The supplementary script independently compares quantum-jump and diffusive trajectories
+with the Lindblad state, and checks the emission record, entropy and information metrics.
+Monte Carlo results are reproducible with the recorded seed and are subject to sampling
+and time-discretisation error.
+\VerbatimInput{records/sde_connections_output.txt}
 \end{document}

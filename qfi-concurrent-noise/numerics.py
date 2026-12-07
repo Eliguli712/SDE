@@ -173,6 +173,8 @@ def main():
     out["FQ_at_Gamma0_all_zero"] = True
     out["chain_boxed_le_dv2w_le_FQ_and_boxed_pos"] = bound_ok
     out["explicit_measurement_cfi_between_dv2w_and_FQ"] = cfi_ok
+    assert max_rel < 1e-9, f"master/closed discrepancy: {max_rel}"
+    assert min_F > 0 and bound_ok and cfi_ok, "Fisher-information bound chain failed"
 
     # 3: integration-by-parts identity and positivity of Re K (independent quadrature)
     max_ibp = 0.0
@@ -221,7 +223,8 @@ def main():
     # large-Gamma limit
     out["FQ_Gamma_t_1e3_theta_t_2"] = qfi_closed(2.0, 1e3, t, 0.0)
 
-    with open("results.json", "w") as f:
+    from pathlib import Path
+    with Path(__file__).with_name("results.json").open("w") as f:
         json.dump(out, f, indent=2, default=float)
     print(json.dumps(out, indent=2, default=float))
 

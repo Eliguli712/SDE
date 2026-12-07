@@ -1,0 +1,28 @@
+{
+  "title": "Concurrent noise can strictly increase the quantum Fisher information of a fixed sensing protocol: an exactly solvable example",
+  "authors": [
+    {
+      "name": "Haocheng Han",
+      "affiliation": "Courant Institute of Mathematical Sciences, New York University",
+      "provenance": "retained from supplied manuscript"
+    }
+  ],
+  "language": "en",
+  "document_type": "preprint",
+  "suggested_arxiv_primary": "quant-ph",
+  "optional_arxiv_cross_list": "cs.LO",
+  "keywords": [
+    "quantum Fisher information",
+    "Lindblad dynamics",
+    "concurrent noise",
+    "quantum metrology",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "repository": "https://github.com/Eliguli712/SDE",
+  "license": null,
+  "license_status": "Author selection required before deposit; no new licence imposed",
+  "submission_status": "prepared locally; not submitted",
+  "hal_identifier": null,
+  "arxiv_identifier": null
+}

@@ -1,0 +1,10 @@
+⚠ [2217/2219] Built QFINoise.Basic (16s)
+warning: QFINoise/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QFINoise/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QFINoise/Basic.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QFINoise/Basic.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: QFINoise/Basic.lean:300:0: 'QFINoise.R_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QFINoise/Basic.lean:301:0: 'QFINoise.fisher_two_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QFINoise/Basic.lean:302:0: 'QFINoise.cfi_strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2218/2219] Built QFINoise (2.8s)
+Build completed successfully (2219 jobs).

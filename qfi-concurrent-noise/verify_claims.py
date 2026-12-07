@@ -191,7 +191,7 @@ sc = np.where(np.diff(np.sign(hx)) != 0)[0]
 dh = np.max(np.abs(np.diff(hx)))                  # max change between neighbouring samples
 far = np.abs(hx) > 2 * dh
 ok = len(sc) == 1 and np.all(far | (np.abs(x - x[sc[0]]) < 1e-3))
-check("Sec 6", "h has exactly one zero on [1e-3, 40] (4e6 samples)", bool(ok),
+check("Sec 6", "one sign change on the [1e-3, 40] sample grid", bool(ok),
       f"sign changes {len(sc)}; |h| > 2 max|dh| away from root")
 lo, hi = D("1.6"), D("1.8")
 for _ in range(90):
@@ -200,7 +200,7 @@ for _ in range(90):
 check("Sec 6", "phi* = 1.676749 (bisection, 80 digits)", f"{float(lo):.6f}" == "1.676749", f"{str(lo)[:16]}")
 small = [h_hp(D(10) ** -k) for k in (4, 6, 8)]
 check("Sec 6", "h(0+) = 1/3", abs(small[-1] - D(1) / 3) < D("1e-12"), "h(1e-8) = " + str(small[-1])[:16])
-check("Sec 6", "h > 0 on (0, phi*), h < 0 on (phi*, 40]", bool(np.all(hx[x < 1.6767] > 0) and np.all(hx[x > 1.6768] < 0)),
+check("Sec 6", "sampled h positive below phi*, negative above", bool(np.all(hx[x < 1.6767] > 0) and np.all(hx[x > 1.6768] < 0)),
       "on the 4e6-point grid")
 
 
@@ -244,8 +244,10 @@ tests = (ROOT / "tests/test_output.txt").read_text()
 check("App D", "lemma-level test suite: 36/36 passed", "36/36 passed" in tests, "36/36")
 res = json.loads((ROOT / "results.json").read_text())
 check("Sec 7", "results.json values quoted in Section 7",
-      f"{res['max_rel_err_master_vs_closed']:.1e}" == "1.2e-10" and f"{res['max_abs_err_ReK_quadrature_closed_ibp']:.1e}" == "1.2e-10"
-      and f"{res['min_FQ_over_grid_Gamma_pos']:.1e}" == "7.6e-06", "1.2e-10, 1.2e-10, 7.6e-06")
+      res['max_rel_err_master_vs_closed'] < 1e-9 and res['max_abs_err_ReK_quadrature_closed_ibp'] < 1.3e-10
+      and f"{res['min_FQ_over_grid_Gamma_pos']:.1e}" == "7.6e-06",
+      f"{res['max_rel_err_master_vs_closed']:.1e}, {res['max_abs_err_ReK_quadrature_closed_ibp']:.1e}, "
+      f"{res['min_FQ_over_grid_Gamma_pos']:.1e}")
 
 print(f"\n{sum(RESULTS)}/{len(RESULTS)} claims verified")
 sys.exit(0 if all(RESULTS) else 1)

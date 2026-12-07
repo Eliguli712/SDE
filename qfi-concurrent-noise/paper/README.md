@@ -1,23 +1,22 @@
-# HAL edition (6 pages, A4): LaTeX source
+# A4 author manuscript for repository deposit
 
-`qfi_concurrent_noise_hal.tex` is one self-contained file: the full edition's `main.tex` with every generated input and
-log inlined, layout changes, smaller type for annotations only, and the content additions listed in
-`changes.txt` (completed proof of Proposition 1, a corrected sentence in Section 7(4), a corrected
-test command, Appendix F, links to the public repository https://github.com/Eliguli712/SDE).
+The main file is `qfi_concurrent_noise_hal.tex`. It uses 11pt type, a single column and 24mm
+margins. HAL does not prescribe this particular article class or page count; this is a readable
+author manuscript, with full text, author metadata, references and reproducibility appendices.
 
-Build (TeX Live 2023 or later; XeLaTeX is required for the Unicode in the Lean listing):
+```sh
+latexmk -xelatex -interaction=nonstopmode -halt-on-error qfi_concurrent_noise_hal.tex
+```
 
-    latexmk -xelatex qfi_concurrent_noise_hal.tex
+The first-line XeLaTeX directive follows HAL's documented compiler-selection convention.
+The font files are bundled, including their licence. Records are stored as text files so
+this directory has only one main `.tex` file. No Python, Lean, external webpage, shell-escape
+or embedded executable archive is needed to compile it.
 
-HAL compiles uploaded sources itself. The first line, `%% -*- latex-command: xelatex -*-`, tells HAL's
-compiler to use XeLaTeX; without it HAL would pick pdfLaTeX because the file loads hyperref.
+To refresh the records after rerunning the code, run `scripts/prepare_paper.py` from the
+parent directory. `scripts/package.py` creates a clean ZIP whose main `.tex` file is at its
+root. Do not upload TeX temporary files or `.lake/`.
 
-| File | Contents |
-|---|---|
-| `qfi_concurrent_noise_hal.tex` | the document (the only `.tex` file: HAL compiles every `.tex` that contains `\begin{document}`) |
-| `figures/` | numerical figures 1-3 and the two Lean dependency graphs |
-| `attachments/` | files embedded in the PDF. The Lean project is stored as `qfinoise_lean.zip.bin` because HAL extracts and deletes every uploaded `.zip`; the PDF shows and saves it as `qfinoise_lean.zip` (same bytes, sha256 `77f4c9689a856854...`) |
-| `fonts/` | DejaVu Sans Mono (code font) with its licence, loaded by file name |
-| `changes.txt` | every edit relative to the full edition, by kind (content, smaller type, layout) |
-| `source_diff.txt` | unified diff: flattened full-edition source vs this file |
-| `latexmkrc` | XeLaTeX settings for local builds with latexmk |
+The package is checked locally by extraction into a new working directory and independent
+XeLaTeX runs. This verifies local compilation, references, encryption and font embedding;
+it does not constitute a remote HAL submission or moderation decision.

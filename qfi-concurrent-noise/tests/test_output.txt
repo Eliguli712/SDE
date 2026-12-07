@@ -1,5 +1,5 @@
 QFINoise test suite  |  mirrors lean/QFINoise/Basic.lean
-python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
+python 3.14.3  numpy 2.4.4  scipy 1.17.1  seed 20261104
 
 == [exact] goals closed by field_simp / ring ==
   PASS  [exact  ] hasDerivAt_R (goal)        LHS-RHS = 0 exactly at 200 random rational points
@@ -14,15 +14,15 @@ python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
   PASS  [exact  ] R_zero/R1_zero/Y_zero/E_zero LHS-RHS = 0 exactly at 200 random rational points
 
 == [numeric] derivatives (complex step) ==
-  PASS  [numeric] hasDerivAt_lin             max rel. error 1.41e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_lin             max rel. error 1.40e-16 over 400 random (a,b,t)
   PASS  [numeric] hasDerivAt_expneg          max rel. error 2.50e-16 over 400 random (a,b,t)
   PASS  [numeric] hasDerivAt_cosb            max rel. error 2.59e-16 over 400 random (a,b,t)
   PASS  [numeric] hasDerivAt_sinb            max rel. error 2.72e-16 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_R               max rel. error 2.95e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_R1              max rel. error 1.89e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_expu            max rel. error 2.37e-15 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_Y               max rel. error 2.15e-14 over 400 random (a,b,t)
-  PASS  [numeric] hasDerivAt_E               max rel. error 3.21e-16 over 400 random (a,b,t) (raw rel. error 2.8e-11; cancellation-scaled)
+  PASS  [numeric] hasDerivAt_R               max rel. error 1.65e-15 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_R1              max rel. error 6.66e-16 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_expu            max rel. error 2.25e-15 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_Y               max rel. error 1.41e-14 over 400 random (a,b,t)
+  PASS  [numeric] hasDerivAt_E               max rel. error 3.35e-16 over 400 random (a,b,t) (raw rel. error 1.4e-11; cancellation-scaled)
 
 == [numeric] initial values ==
   PASS  [numeric] R_zero                     max |value at t=0| = 0.0e+00
@@ -51,4 +51,4 @@ python 3.13.18  numpy 2.5.3  scipy 1.18.1  seed 20261104
 == [integration] Lean bound vs full master-equation QFI ==
   PASS  [integr.] Theorem 1 chain            min (F_Q - bound)/F_Q = 0.000 over 300 random (Gamma t, theta t); F_Q(0) = 0.0e+00
 
-36/36 passed in 0.5 s
+36/36 passed in 0.2 s

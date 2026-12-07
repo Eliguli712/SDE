@@ -1,0 +1,4 @@
+# Tested with CPython 3.14.3 on macOS arm64. Install in a virtual environment.
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.8

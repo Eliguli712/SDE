@@ -1,0 +1,140 @@
+{
+  "verified_at_utc": "2026-11-29T04:56:24.392941+00:00",
+  "platform": {
+    "system": "Darwin",
+    "release": "23.4.0",
+    "machine": "arm64"
+  },
+  "python": "3.14.3",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8"
+  },
+  "stages": [
+    {
+      "name": "numerics",
+      "command": [
+        "python",
+        "numerics.py"
+      ],
+      "log": "numerics_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 9.26
+    },
+    {
+      "name": "lemma checks",
+      "command": [
+        "python",
+        "tests/test_lean_lemmas.py"
+      ],
+      "log": "tests/test_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 0.41
+    },
+    {
+      "name": "SDE checks",
+      "command": [
+        "python",
+        "sde_connections.py"
+      ],
+      "log": "sde_connections_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 19.44
+    },
+    {
+      "name": "Lean build and axiom audit",
+      "command": [
+        "bash",
+        "check.sh"
+      ],
+      "log": "lean/check_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 30.26
+    },
+    {
+      "name": "mutation checks",
+      "command": [
+        "python",
+        "scripts/check_mutants.py"
+      ],
+      "log": "lean/mutant_check_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 16.54
+    },
+    {
+      "name": "claim checks",
+      "command": [
+        "python",
+        "verify_claims.py"
+      ],
+      "log": "verify_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 2.18
+    },
+    {
+      "name": "figures",
+      "command": [
+        "python",
+        "figures.py"
+      ],
+      "log": "figures_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 5.35
+    },
+    {
+      "name": "paper inputs",
+      "command": [
+        "python",
+        "scripts/prepare_paper.py"
+      ],
+      "log": "paper/prepare_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 0.04
+    },
+    {
+      "name": "LaTeX",
+      "command": [
+        "latexmk",
+        "-xelatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "qfi_concurrent_noise_hal.tex"
+      ],
+      "log": "tmp/compile_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 2.78
+    },
+    {
+      "name": "standalone archives",
+      "command": [
+        "python",
+        "scripts/package.py"
+      ],
+      "log": "package_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 0.34
+    },
+    {
+      "name": "standalone LaTeX check",
+      "command": [
+        "python",
+        "hal_compile_check.py",
+        "dist/hal_sources.zip",
+        "tmp/halcheck"
+      ],
+      "log": "paper/hal_compile_check_output.txt",
+      "exit_code": 0,
+      "elapsed_seconds": 2.83
+    }
+  ],
+  "source_sha256": {
+    "numerics.py": "c32d95e3f6aac2b241bbf0114144e447a1c24a3b4fb1c5b927214432df61f6df",
+    "figures.py": "a2bcb6c74445a07db2b14d803618aa78c6d51e9a80d8f727ab600def0b6c8e7b",
+    "verify_claims.py": "d070f3d74bdaa894316954b512ce90acb4c487ce516fa211df16dcdcab04a498",
+    "lean/QFINoise/Basic.lean": "10f7ac54d1772620d4aca0f49d58d62cbf7d6668f0854678c88ecb4e1c963f6e",
+    "lean/lake-manifest.json": "1f8bb0c908974bce38910149c818caee70aa37133567cc95ef715b2f713177df"
+  },
+  "base_commit": "9bd18e8d020edbbebdbc944acd2c181f71e65af5",
+  "document_verified_at_utc": "2026-12-07T22:31:29.484669+00:00"
+}

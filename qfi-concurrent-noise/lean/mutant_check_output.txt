@@ -1,0 +1,3 @@
+M1_wrong_R1: exit 1, 3 error line(s); first: mutants/M1_wrong_R1.lean:84:42: error: unsolved goals
+M2_fisher_too_strong: exit 1, 2 error line(s); first: mutants/M2_fisher_too_strong.lean:263:2: error: linarith failed to find a contradiction
+M3_R_pos_a_nonneg: exit 1, 3 error line(s); first: mutants/M3_R_pos_a_nonneg.lean:222:52: error: Application type mismatch: The argument

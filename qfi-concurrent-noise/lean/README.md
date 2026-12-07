@@ -1,25 +1,27 @@
-# QFINoise (Lean 4 / Mathlib)
+# QFINoise: Lean 4 / Mathlib
 
-Machine-checked analytic core of *Concurrent noise can strictly increase the quantum Fisher
-information of a fixed sensing protocol* (H. Han, 2026).
+The real-variable analytic core of the paper, with six definitions and 24 lemmas/theorems.
+`QFINoise/Basic.lean` is unchanged from the upstream mathematical source.
 
-| File | Contents |
-|---|---|
-| `QFINoise/Basic.lean` | definitions `R, R1, u, Y, Y1, E`; 24 lemmas/theorems; axiom audit |
-| `lean_output.txt` | compiler output of the final file (exit code 0, no warnings) |
-| `first_compile_errors.txt` | errors of the first compilation and how each was fixed |
-| `mutants/*.lean`, `mutation_output.txt` | three deliberately wrong variants; Lean rejects all three |
-| `check.sh` | compiles `Basic.lean` against an existing Mathlib checkout and writes `lean_output.txt` |
+- Lean: `leanprover/lean4:v4.35.0`.
+- Mathlib: `v4.35.0`, exact commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- All dependency commits are pinned in `lake-manifest.json`.
 
-Toolchain: Lean 4.35.0, Mathlib v4.35.0 (commit `56a0058`).
-
-```
-lake exe cache get     # prebuilt Mathlib; skip this to build Mathlib from source
-lake build             # success = no errors and no 'declaration uses sorry' warning
-# or, with an existing Mathlib checkout:
-MATHLIB=/path/to/mathlib4 ./check.sh
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.Calculus.Deriv.MeanValue
+bash check.sh
+# Return to qfi-concurrent-noise/:
+cd ..
+../.venv/bin/python scripts/check_mutants.py
 ```
 
-Main results: `R_pos` (Lemma 3, Re K > 0), `fisher_two_outcome` (Lemma 2),
-`cfi_strictly_positive` (the positivity chain of Theorem 1). `#print axioms` reports only
-`propext`, `Classical.choice`, `Quot.sound` for all three.
+`check.sh` performs `lake build`, then rechecks `Basic.lean` with warnings treated as errors.
+`lake build` can print migration advisories about the project's legacy import syntax.
+`build_output.txt`, `lean_output.txt` and `mutation_output.txt` are current local records.
+The three audited results depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The deliberately false variants in `mutants/` are excluded from the normal library build.
+
+The Lindblad solution, the interval-integral identification and QFI as a supremum over quantum
+measurements are outside the Lean formalisation. `cfi_strictly_positive` explicitly assumes
+the scalar measurement and derivative identities supplied by the paper.

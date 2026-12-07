@@ -4,8 +4,8 @@ PASS [S1 ] jump SSE average = master-equation rho (theta=5, Gamma=10)           
 PASS [S1 ]   at most one jump; no-jump fraction = e^(-Gamma t) (Gamma=10)           max jumps 1, 2.50e-05 vs 4.54e-05
 PASS [S2 ] QSD (Ito SDE) average = master-equation rho (theta=2, Gamma=1)           max |diff| 3.7e-03 < 1.8e-02
 PASS [S2 ] QSD (Ito SDE) average = master-equation rho (theta=5, Gamma=10)          max |diff| 1.9e-03 < 2.8e-02
-PASS [S3 ] average over one Exp(Gamma) jump time = Lemma 1 = master equation        max |diff| 2.2e-16 over 9 (theta, Gamma)
-PASS [S4 ] F_rec closed form = quadrature of int Gamma e^{-Gamma s}(t-s)^2 ds       max rel. diff 3.5e-10 (Gamma t = 0.01 ... 1000)
+PASS [S3 ] average over one Exp(Gamma) jump time = Lemma 1 = master equation        max |diff| 1.9e-16 over 9 (theta, Gamma)
+PASS [S4 ] F_rec closed form = quadrature of int Gamma e^{-Gamma s}(t-s)^2 ds       max rel. diff 3.2e-10 (Gamma t = 0.01 ... 1000)
 PASS [S4 ]   = QFI of system+environment dilation, step -> 0 (Gamma=1)              |F_dil - F_rec| 6.7e-04 (n=500) -> 1.7e-04 (n=2000); reduced rho err 1.3e-04
 PASS [S4 ]   = QFI of system+environment dilation, step -> 0 (Gamma=10)             |F_dil - F_rec| 1.3e-03 (n=500) -> 3.2e-04 (n=2000); reduced rho err 1.7e-04
 PASS [S4 ]   dilation QFI does not depend on theta                                  theta=0.5: 0.81968214, theta=5: 0.81968214
